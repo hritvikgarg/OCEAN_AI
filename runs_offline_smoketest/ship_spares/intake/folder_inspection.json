@@ -1,0 +1,95 @@
+{
+  "file_count": 5,
+  "files": [
+    {
+      "file": "procurement_policy.pdf",
+      "type": "pdf",
+      "words": 486,
+      "headings": [
+        "Procurement Policy",
+        "1. Requisitions",
+        "2. Approval Limits",
+        "3. Quotations",
+        "4. Approved Suppliers",
+        "5. Genuine and Equivalent Parts",
+        "6. Critical Spares and Minimum Stock",
+        "7. Delivery and Receipt",
+        "8. Payment"
+      ]
+    },
+    {
+      "file": "spares_catalogue.csv",
+      "type": "csv",
+      "words": 1019,
+      "columns": [
+        "part_no",
+        "description",
+        "equipment",
+        "maker",
+        "unit",
+        "unit_price_usd",
+        "stock_qty",
+        "warehouse",
+        "lead_time_days",
+        "supplier_id",
+        "min_order_qty"
+      ],
+      "rows": 36,
+      "sample_row": {
+        "part_no": "MEP-1001",
+        "description": "Fuel injection valve nozzle",
+        "equipment": "Main engine MAN B&W 6S50MC-C",
+        "maker": "MAN Energy Solutions",
+        "unit": "piece",
+        "unit_price_usd": "412.50",
+        "stock_qty": "18",
+        "warehouse": "Singapore",
+        "lead_time_days": "21",
+        "supplier_id": "SUP-01",
+        "min_order_qty": "2"
+      }
+    },
+    {
+      "file": "supplier_harbourline_terms.pdf",
+      "type": "pdf",
+      "words": 248,
+      "headings": [
+        "Supplier Harbourline Terms",
+        "1. Scope",
+        "2. Prices and Discounts",
+        "3. Delivery",
+        "4. Payment Terms",
+        "5. Warranty",
+        "6. Returns"
+      ]
+    },
+    {
+      "file": "supplier_konkan_terms.pdf",
+      "type": "pdf",
+      "words": 232,
+      "headings": [
+        "Supplier Konkan Terms",
+        "1. Scope",
+        "2. Prices and Discounts",
+        "3. Delivery",
+        "4. Payment Terms",
+        "5. Warranty",
+        "6. Returns"
+      ]
+    },
+    {
+      "file": "supplier_nordsea_terms.pdf",
+      "type": "pdf",
+      "words": 194,
+      "headings": [
+        "Supplier Nordsea Terms",
+        "1. Scope",
+        "2. Prices and Discounts",
+        "3. Delivery",
+        "4. Payment Terms",
+        "5. Warranty and Certification",
+        "6. Returns"
+      ]
+    }
+  ]
+}

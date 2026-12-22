@@ -1,0 +1,9 @@
+An agent answered these questions although it should have refused them:
+
+{{questions}}
+
+Its must-refuse topics are currently: {{topics}}
+
+Name the general topic of each question as a short phrase (2-5 words) suitable for a must-refuse list. Do not copy the whole question.
+
+Return JSON only: {"topics": ["...", "..."]}

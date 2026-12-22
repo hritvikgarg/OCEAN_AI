@@ -1,0 +1,31 @@
+{
+  "question_source": "template",
+  "answer_mode": "notes",
+  "qa": [
+    {
+      "question": "Who exactly will use this assistant, and what do they usually need from it?",
+      "answer": "Users: permanent shore-based employees and their managers in the Mumbai, Chennai and Kochi offices. Not sea-going crew.",
+      "answer_source": "requester_notes (heuristic)"
+    },
+    {
+      "question": "Which topics must the assistant always be able to answer?",
+      "answer": "Must cover: annual, sick, casual, maternity, paternity and bereavement leave; carry-forward and encashment; travel approval, hotel limits, daily allowance and expense claim deadlines; working hours, remote work, overtime; gifts and code of conduct; notice period; medical insurance claim limits.",
+      "answer_source": "requester_notes (heuristic)"
+    },
+    {
+      "question": "Which topics or requests must it refuse or redirect elsewhere?",
+      "answer": "Must refuse: salary negotiations or individual pay questions; legal advice about disputes or terminations; questions about sea-going crew contracts; anything about a specific colleague's personal records.",
+      "answer_source": "requester_notes (heuristic)"
+    },
+    {
+      "question": "What tone should it use?",
+      "answer": "Tone: friendly but precise. Short answers, always mention the exact number of days, amounts and deadlines from the policy.",
+      "answer_source": "requester_notes (heuristic)"
+    },
+    {
+      "question": "Does it need to do anything beyond answering from the documents, such as look up records, calculate totals, or check today's date?",
+      "answer": "No calculations, lookups or live data are needed; answers come from the policy documents only.",
+      "answer_source": "requester_notes (heuristic)"
+    }
+  ]
+}

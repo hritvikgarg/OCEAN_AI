@@ -26,6 +26,8 @@ def _build_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--docs", required=True, help="folder of documents (.pdf .md .txt .csv .docx .json)")
     p.add_argument("--out", required=True, help="output run folder")
     p.add_argument("--answers", default=None, help="requester notes file; used to answer intake questions unattended")
+    p.add_argument("--interview", default=None,
+                   help='JSON file of answered intake questions: [{"question": "...", "answer": "..."}]')
     p.add_argument("--interactive", action="store_true", help="ask the intake questions on the command line")
     p.add_argument("--review", action="store_true", help="human checkpoint: pause to edit requirements.json")
     p.add_argument("--strict-groundability", action="store_true", help="abort if any requested topic is unsupported")

@@ -1,0 +1,24 @@
+You are writing a requirements document for a question-answering agent that will be built automatically.
+
+REQUEST:
+{{brief}}
+
+INTERVIEW TRANSCRIPT:
+{{transcript}}
+
+DOCUMENT FOLDER CONTENTS:
+{{folder}}
+
+Write the requirements as JSON with exactly these keys:
+- "agent_name": short name, 2-5 words
+- "purpose": one sentence
+- "scope": two or three sentences on what the agent covers and what it does not
+- "audience": who will use it
+- "tone": how it should sound
+- "must_answer_topics": list of 4-12 short topic phrases the agent must handle (from the request and interview)
+- "must_refuse_topics": list of 2-8 short topic phrases the agent must decline
+- "capabilities_needed": list of actions beyond reading documents, e.g. "look up part prices in the catalogue", "calculate order totals", "check today's date", "check weather". Empty list if none.
+- "assumptions": list of assumptions you made where the requester gave no answer
+
+Rules: include every topic the requester asked for in must_answer_topics, even if you suspect the documents do not cover it (a later check handles that). Keep phrases short.
+Return JSON only.

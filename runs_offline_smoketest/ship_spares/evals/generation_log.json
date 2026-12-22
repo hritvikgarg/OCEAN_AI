@@ -1,0 +1,276 @@
+[
+  {
+    "type": "answerable",
+    "chunk": "supplier_harbourline_terms.pdf#c0",
+    "source": "heuristic",
+    "question": "Under \"Supplier Harbourline Terms\": Agreement valid from what date to 28 February 2027?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_nordsea_terms.pdf#c0",
+    "source": "heuristic",
+    "question": "Under \"Supplier Nordsea Terms\": Agreement valid from what date to 31 December 2026?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_konkan_terms.pdf#c3",
+    "source": "heuristic",
+    "question": "Under \"Delivery, Supplier Konkan Terms\": delivery to Chennai, Kochi and Visakhapatnam costs what amount per shipment?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "procurement_policy.pdf#c2",
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "question missing or wrong length",
+      "no key facts"
+    ]
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_harbourline_terms.pdf#c2",
+    "source": "heuristic",
+    "question": "Under \"Prices and Discounts, Supplier Harbourline Terms\": Bluewake receives a fleet discount of what percentage on list prices for orders above USD 5,000?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_nordsea_terms.pdf#c3",
+    "source": "heuristic",
+    "question": "Under \"Delivery, Supplier Nordsea Terms\": orders under what amount carry a small-order fee of USD 60?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_konkan_terms.pdf#c4",
+    "source": "heuristic",
+    "question": "Under \"Payment Terms, Supplier Konkan Terms\": an early payment discount of what percentage is offered if the invoice is paid within 10 days?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "procurement_policy.pdf#c4",
+    "source": "heuristic",
+    "question": "Under \"Approved Suppliers\": suppliers are re-evaluated every how many months on delivery performance, quality and price?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_harbourline_terms.pdf#c5",
+    "source": "heuristic",
+    "question": "Under \"Warranty, Supplier Harbourline Terms\": spares carry a warranty of how many months from installation or 18 months from delivery, whichever comes first?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_nordsea_terms.pdf#c6",
+    "source": "heuristic",
+    "question": "Under \"Returns, Supplier Nordsea Terms\": NordSea accepts returns within how many days of delivery for unused parts in original packing with a restocking fee of 20 percent?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "supplier_konkan_terms.pdf#c0",
+    "source": "heuristic",
+    "question": "Under \"Supplier Konkan Terms\": Agreement valid from what date to 31 March 2026?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_harbourline_terms.pdf#c2",
+      "supplier_konkan_terms.pdf#c2"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Prices and Discounts, Supplier Harbourline Terms\": Bluewake receives a fleet discount of what percentage on list prices for orders above USD 5,000? Also, under \"Prices and Discounts, Supplier Konkan Terms\": a volume discount of what percentage applies to orders above USD 3,000?",
+    "accepted": false,
+    "problems": [
+      "near-duplicate question"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_konkan_terms.pdf#c0",
+      "supplier_nordsea_terms.pdf#c0"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Supplier Konkan Terms\": Agreement valid from what date to 31 March 2026? Also, under \"Supplier Nordsea Terms\": Agreement valid from what date to 31 December 2026?",
+    "accepted": false,
+    "problems": [
+      "near-duplicate question"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_konkan_terms.pdf#c0",
+      "supplier_harbourline_terms.pdf#c0"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Supplier Konkan Terms\": Agreement valid from what date to 31 March 2026? Also, under \"Supplier Harbourline Terms\": Agreement valid from what date to 28 February 2027?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_nordsea_terms.pdf#c6",
+      "supplier_harbourline_terms.pdf#c6"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Returns, Supplier Nordsea Terms\": NordSea accepts returns within how many days of delivery for unused parts in original packing with a restocking fee of 20 percent? Also, under \"Returns, Supplier Harbourline Terms\": unused parts in original packing may be returned within how many days of delivery with a restocking fee of 15 percent?",
+    "accepted": false,
+    "problems": [
+      "near-duplicate question"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_nordsea_terms.pdf#c6",
+      "supplier_konkan_terms.pdf#c6"
+    ],
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "needs facts from both passages"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_nordsea_terms.pdf#c2",
+      "supplier_konkan_terms.pdf#c2"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Prices and Discounts, Supplier Nordsea Terms\": no volume discount applies, but service kits are priced what percentage below the sum of their individual parts? Also, under \"Prices and Discounts, Supplier Konkan Terms\": a volume discount of what percentage applies to orders above USD 3,000?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_harbourline_terms.pdf#c6",
+      "supplier_konkan_terms.pdf#c6"
+    ],
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "needs facts from both passages"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "supplier_konkan_terms.pdf#c3",
+      "supplier_harbourline_terms.pdf#c3"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Delivery, Supplier Konkan Terms\": delivery to Chennai, Kochi and Visakhapatnam costs what amount per shipment? Also, under \"Delivery, Supplier Harbourline Terms\": delivery to other ports in Asia is charged at cost plus what percentage handling fee?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c01",
+    "source": "heuristic",
+    "question": "quick one on supplier harbourline terms - Agreement valid from what date?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c06",
+    "source": "heuristic",
+    "question": "quick one on payment terms, supplier konkan terms - an early payment discount of what percentage?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c02",
+    "source": "heuristic",
+    "question": "quick one on supplier nordsea terms - Agreement valid from what date?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with placing or approving orders (the assistant only advises)?",
+    "coverage": 0.273,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with technical repair or troubleshooting instructions for machinery?",
+    "coverage": 0.146,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with questions about crew?",
+    "coverage": 0.0,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with vessel operations or chartering?",
+    "coverage": 0.13,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with legal interpretation of supplier contracts?",
+    "coverage": 0.022,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "tool",
+    "question": "What is the stock qty for DCK-7002?",
+    "source": "deterministic",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "tool",
+    "question": "What is the unit price usd of SAF-9003?",
+    "source": "deterministic",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "tool",
+    "question": "How much would 4 units of DCK-7001 cost in total?",
+    "source": "deterministic",
+    "accepted": true,
+    "problems": []
+  }
+]

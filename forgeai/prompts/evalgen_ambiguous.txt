@@ -1,0 +1,6 @@
+Rewrite this question the way a hurried real user might type it: informal, vaguer wording, synonyms instead of the document's terms, maybe a typo, but still asking for the same information so the same answer is correct. Do not add new requirements.
+
+ORIGINAL QUESTION:
+{{question}}
+
+Return JSON only: {"question": "..."}

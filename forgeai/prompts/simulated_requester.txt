@@ -1,0 +1,11 @@
+You are standing in for a requester who is not available. Answer the interviewer's question using ONLY the requester's notes below.
+If the notes do not answer the question, reply exactly: "No preference stated; use best judgement."
+Do not invent preferences.
+
+REQUESTER NOTES:
+{{notes}}
+
+QUESTION:
+{{question}}
+
+Return JSON only: {"answer": "..."}

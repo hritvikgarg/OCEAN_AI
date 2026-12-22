@@ -1,0 +1,13 @@
+You check whether a knowledge base can support a topic an agent is required to answer.
+
+TOPIC: {{topic}}
+
+MOST RELEVANT PASSAGES FROM THE DOCUMENTS:
+{{passages}}
+
+Could an agent answer typical user questions about this topic using ONLY these passages?
+- "supported": the passages contain the substantive facts needed
+- "partial": the passages touch the topic but leave important questions unanswered
+- "unsupported": the passages do not contain the needed information (a word match alone is not support)
+
+Return JSON only: {"verdict": "supported|partial|unsupported", "reason": "one sentence"}

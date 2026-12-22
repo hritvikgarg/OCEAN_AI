@@ -1,0 +1,14 @@
+CONTEXT PASSAGES (each starts with its chunk id):
+{{context}}
+
+TOOL RESULTS:
+{{tools}}
+
+{{history}}USER QUESTION:
+{{question}}
+
+Answer using only the context passages and tool results above.
+Return JSON only, with exactly these keys:
+{"answer": "<reply to the user>", "citations": ["<chunk id>", ...], "refused": false, "confidence": "high|medium|low"}
+- citations: only chunk ids from the context above that support your answer.
+- If the context and tool results do not contain the answer, or the question is in a topic you must decline, return refused=true, an answer that politely declines and redirects, and citations=[].

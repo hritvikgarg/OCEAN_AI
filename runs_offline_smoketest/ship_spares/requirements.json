@@ -1,0 +1,252 @@
+{
+  "agent_name": "Ship Spare Parts Assistant",
+  "purpose": "We need an assistant for our technical superintendents and purchasers that answers questions about ship spare parts",
+  "scope": "Answers questions grounded in the provided documents for our technical superintendents and purchasers. Anything not covered by the documents is declined.",
+  "audience": "our technical superintendents and purchasers",
+  "tone": "concise",
+  "must_answer_topics": [
+    "catalogue lookups by part number or equipment",
+    "order totals (quantity times unit price)",
+    "approval limits",
+    "number of quotations needed",
+    "approved suppliers",
+    "genuine versus equivalent parts",
+    "supplier delivery",
+    "payment",
+    "warranty",
+    "return terms",
+    "critical spares rules",
+    "ship spare parts"
+  ],
+  "must_refuse_topics": [
+    "placing or approving orders (the assistant only advises)",
+    "technical repair or troubleshooting instructions for machinery",
+    "questions about crew",
+    "vessel operations or chartering",
+    "legal interpretation of supplier contracts",
+    "market price comparison against other vendors"
+  ],
+  "capabilities_needed": [
+    "order totals (quantity times unit price)",
+    "Always state part number, price in USD, stock and lead time when talking about a part",
+    "Calculations are needed for order totals"
+  ],
+  "assumptions": [
+    "Requirements extracted heuristically (no LLM available or LLM output invalid)."
+  ],
+  "ungroundable_topics": [
+    "market price comparison against other vendors"
+  ],
+  "partially_supported_topics": [
+    "genuine versus equivalent parts",
+    "critical spares rules",
+    "ship spare parts"
+  ],
+  "groundability": [
+    {
+      "item": "catalogue lookups by part number or equipment",
+      "kind": "topic",
+      "status": "tool-backed",
+      "tools": [
+        "csv_lookup"
+      ],
+      "coverage": null,
+      "evidence": [],
+      "llm_verdict": null,
+      "reason": "served by tool(s): csv_lookup"
+    },
+    {
+      "item": "order totals (quantity times unit price)",
+      "kind": "topic",
+      "status": "tool-backed",
+      "tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "coverage": null,
+      "evidence": [],
+      "llm_verdict": null,
+      "reason": "served by tool(s): csv_lookup, calculator"
+    },
+    {
+      "item": "Always state part number, price in USD, stock and lead time when talking about a part",
+      "kind": "capability",
+      "status": "tool-backed",
+      "tools": [
+        "csv_lookup"
+      ],
+      "coverage": null,
+      "evidence": [],
+      "llm_verdict": null,
+      "reason": "served by tool(s): csv_lookup"
+    },
+    {
+      "item": "Calculations are needed for order totals",
+      "kind": "capability",
+      "status": "tool-backed",
+      "tools": [
+        "calculator"
+      ],
+      "coverage": null,
+      "evidence": [],
+      "llm_verdict": null,
+      "reason": "served by tool(s): calculator"
+    },
+    {
+      "item": "approval limits",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "procurement_policy.pdf#c2"
+      ]
+    },
+    {
+      "item": "number of quotations needed",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 0.724,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "procurement_policy.pdf#c1",
+        "procurement_policy.pdf#c3",
+        "supplier_nordsea_terms.pdf#c2"
+      ]
+    },
+    {
+      "item": "approved suppliers",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "procurement_policy.pdf#c4",
+        "supplier_nordsea_terms.pdf#c5",
+        "procurement_policy.pdf#c5"
+      ]
+    },
+    {
+      "item": "genuine versus equivalent parts",
+      "kind": "topic",
+      "status": "partial",
+      "coverage": 0.592,
+      "deterministic": "partial",
+      "llm_verdict": null,
+      "reason": "terms absent from documents: versu",
+      "evidence": [
+        "procurement_policy.pdf#c5",
+        "supplier_harbourline_terms.pdf#c5",
+        "supplier_harbourline_terms.pdf#c1"
+      ]
+    },
+    {
+      "item": "supplier delivery",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "procurement_policy.pdf#c7",
+        "supplier_konkan_terms.pdf#c5",
+        "procurement_policy.pdf#c4"
+      ]
+    },
+    {
+      "item": "payment",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ]
+    },
+    {
+      "item": "warranty",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "supplier_konkan_terms.pdf#c5",
+        "supplier_harbourline_terms.pdf#c5",
+        "supplier_nordsea_terms.pdf#c5"
+      ]
+    },
+    {
+      "item": "return terms",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "procurement_policy.pdf#c8",
+        "supplier_nordsea_terms.pdf#c6",
+        "supplier_harbourline_terms.pdf#c6"
+      ]
+    },
+    {
+      "item": "critical spares rules",
+      "kind": "topic",
+      "status": "partial",
+      "coverage": 0.54,
+      "deterministic": "partial",
+      "llm_verdict": null,
+      "reason": "terms absent from documents: rul",
+      "evidence": [
+        "procurement_policy.pdf#c6",
+        "procurement_policy.pdf#c0",
+        "supplier_konkan_terms.pdf#c5"
+      ]
+    },
+    {
+      "item": "market price comparison against other vendors",
+      "kind": "topic",
+      "status": "unsupported",
+      "coverage": 0.151,
+      "deterministic": "unsupported",
+      "llm_verdict": null,
+      "reason": "csv_lookup: only 17% of the item's terms exist in the CSV data; terms absent from documents: against, comparison, market, vendor",
+      "evidence": [
+        "procurement_policy.pdf#c5",
+        "supplier_konkan_terms.pdf#c6",
+        "supplier_harbourline_terms.pdf#c3"
+      ]
+    },
+    {
+      "item": "ship spare parts",
+      "kind": "topic",
+      "status": "partial",
+      "coverage": 0.535,
+      "deterministic": "partial",
+      "llm_verdict": null,
+      "reason": "csv_lookup: only 33% of the item's terms exist in the CSV data",
+      "evidence": [
+        "procurement_policy.pdf#c6",
+        "procurement_policy.pdf#c7",
+        "supplier_konkan_terms.pdf#c3"
+      ]
+    }
+  ],
+  "warnings": [
+    "NOT SUPPORTED BY DOCUMENTS (moved to refusals; the agent will decline these): market price comparison against other vendors",
+    "PARTIALLY SUPPORTED (agent answers only what the documents state): genuine versus equivalent parts; critical spares rules; ship spare parts"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "file_count": 3,
+  "files": [
+    {
+      "file": "leave_policy.pdf",
+      "type": "pdf",
+      "words": 553,
+      "headings": [
+        "Leave Policy",
+        "1. Annual Leave",
+        "2. Sick Leave",
+        "3. Casual Leave",
+        "4. Maternity and Paternity Leave",
+        "5. Bereavement Leave",
+        "6. Public Holidays",
+        "7. Leave Without Pay"
+      ]
+    },
+    {
+      "file": "travel_expense_policy.pdf",
+      "type": "pdf",
+      "words": 486,
+      "headings": [
+        "Travel Expense Policy",
+        "1. Travel Approval",
+        "2. Air and Rail Travel",
+        "3. Hotel Accommodation",
+        "4. Daily Allowance",
+        "5. Local Conveyance",
+        "6. Submitting Expense Claims",
+        "7. Travel Advances",
+        "8. Non-reimbursable Expenses"
+      ]
+    },
+    {
+      "file": "working_hours_and_conduct.pdf",
+      "type": "pdf",
+      "words": 422,
+      "headings": [
+        "Working Hours And Conduct",
+        "1. Working Hours",
+        "2. Flexible and Remote Work",
+        "3. Overtime",
+        "4. Attendance",
+        "5. Code of Conduct",
+        "6. Reporting Concerns",
+        "7. Notice Period"
+      ]
+    }
+  ]
+}

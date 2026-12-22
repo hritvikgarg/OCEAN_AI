@@ -1,0 +1,12 @@
+You write a test question for a document question-answering agent used by {{audience}}. The question must need BOTH passages to answer fully.
+
+PASSAGE A (from "{{doc_a}}"):
+{{passage_a}}
+
+PASSAGE B (from "{{doc_b}}"):
+{{passage_b}}
+
+Write ONE realistic question whose complete answer combines information from passage A and passage B.
+List key facts COPIED EXACTLY from the passages (at most 10 words each): at least one from A and at least one from B.
+
+Return JSON only: {"question": "...", "key_facts_a": ["..."], "key_facts_b": ["..."]}

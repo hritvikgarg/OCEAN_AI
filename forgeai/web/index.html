@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAI</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7; --panel: #fff; --ink: #18202e; --soft: #556074; --line: #d9dde5; --field: #fff;
+  --accent: #2b4acb; --on-accent: #fff; --tint: #e8ecfb;
+  --pass: #17734a; --pass-bg: #dff1e7; --fail: #b3291f; --fail-bg: #fbe4e1; --warn: #7d5200; --warn-bg: #fdf0d5;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --panel: #1a1e26; --ink: #e8ebf1; --soft: #a3adbf; --line: #313846; --field: #12151b;
+    --accent: #93a8ff; --on-accent: #10152a; --tint: #262e4a;
+    --pass: #6fd3a0; --pass-bg: #17362a; --fail: #ff9d92; --fail-bg: #43211f; --warn: #f0c36a; --warn-bg: #3a2e14;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; letter-spacing: -.01em; }
+h2 { font-size: 17px; }
+h3 { font-size: 15px; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+aside { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 14px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.brand { font-weight: 700; font-size: 18px; padding: 0 8px 16px; }
+main { padding: 32px clamp(16px, 4vw, 48px) 64px; min-width: 0; }
+.wrap { max-width: 980px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.runs { display: grid; gap: 2px; margin-top: 16px; }
+.runs button { text-align: left; background: none; border: 0; border-radius: 8px; padding: 8px; cursor: pointer; display: grid; gap: 1px; overflow-wrap: anywhere; }
+.runs button:hover { background: var(--bg); }
+.runs button[aria-current=true] { background: var(--tint); }
+.small { font-size: 13px; color: var(--soft); }
+
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 14px; cursor: pointer; text-decoration: none; color: inherit; display: inline-block; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn:disabled { opacity: .55; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 14px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+label.field { display: grid; gap: 5px; font-weight: 600; align-content: start; }
+label.field .small { font-weight: 400; }
+input[type=text], input[type=number], input[type=password], select, textarea { width: 100%; background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-weight: 400; }
+textarea { resize: vertical; min-height: 96px; }
+.check { display: flex; gap: 8px; align-items: baseline; }
+.drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; cursor: pointer; display: block; }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--tint); }
+.files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.files li { background: var(--bg); border-radius: 6px; padding: 3px 8px; font-size: 13px; overflow-wrap: anywhere; }
+.files button { border: 0; background: none; cursor: pointer; padding: 0 0 0 6px; }
+.note { border-radius: 10px; padding: 12px 14px; background: var(--tint); overflow-wrap: anywhere; }
+.note.warn { background: var(--warn-bg); }
+.note.fail { background: var(--fail-bg); }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 12px; cursor: pointer; white-space: nowrap; color: var(--soft); }
+.tabs button[aria-selected=true] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.score { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+.score b { display: block; font-size: 32px; line-height: 1.2; font-weight: 650; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mark { display: inline-block; border-radius: 5px; padding: 0 7px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.mark.pass { color: var(--pass); background: var(--pass-bg); }
+.mark.fail { color: var(--fail); background: var(--fail-bg); }
+.mark.warn { color: var(--warn); background: var(--warn-bg); }
+.mark.plain { background: var(--bg); color: var(--soft); }
+details.case { border-bottom: 1px solid var(--line); padding: 10px 0; }
+details.case:last-child { border: 0; }
+details.case summary { cursor: pointer; display: grid; grid-template-columns: 66px 44px minmax(0, 1fr); gap: 10px; align-items: baseline; list-style: none; }
+details.case summary::-webkit-details-marker { display: none; }
+details.case summary:hover .q { text-decoration: underline; }
+.facts { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 14px; padding: 12px 0 6px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--soft); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+
+pre { font: 13px/1.5 var(--mono); background: var(--bg); border-radius: 8px; padding: 14px; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log { height: 340px; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.stages li { display: flex; gap: 10px; color: var(--soft); }
+.stages li.now { color: var(--ink); font-weight: 600; }
+.stages li span:first-child { width: 18px; text-align: center; }
+.stages li.done { color: var(--ink); }
+
+.chat { display: grid; gap: 14px; }
+.msg { max-width: 82%; border-radius: 12px; padding: 10px 14px; overflow-wrap: anywhere; }
+.msg.me { justify-self: end; background: var(--accent); color: var(--on-accent); }
+.msg.bot { justify-self: start; background: var(--bg); display: grid; gap: 8px; }
+.msg blockquote { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--line); font-size: 13px; color: var(--soft); }
+.md { display: grid; gap: 10px; overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); }
+.md h1 { font-size: 20px; } .md h2 { margin-top: 10px; }
+.md ul { margin: 0; padding-left: 20px; } .md code { font-family: var(--mono); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .msg { max-width: 95%; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">ForgeAI</div>
+    <button class="btn primary" id="new" style="width:100%">New agent</button>
+    <nav class="runs" id="runs" aria-label="Runs"></nav>
+  </aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<script>
+"use strict";
+// ---------------------------------------------------------------- helpers
+// Everything reaches the page as text nodes, so document and model output can never inject markup.
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k in el && k !== "list" && k !== "style") el[k] = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat(9).filter(x => x != null && x !== false));
+  return el;
+}
+const $ = id => document.getElementById(id);
+const view = $("view");
+const show = (...kids) => view.replaceChildren(...kids.flat(9).filter(Boolean));
+async function api(path, body) {
+  let r;
+  try {
+    r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  } catch { throw new Error("The ForgeAI server is not responding. Is ui.py still running?"); }
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+const note = (kind, ...kids) => h("div", { className: "note " + kind, role: kind === "fail" ? "alert" : null }, kids);
+const field = (label, input, hint) => h("label", { className: "field" }, h("span", {}, label), input, hint && h("span", { className: "small" }, hint));
+const panel = (title, ...kids) => h("section", { className: "panel" }, title && h("h2", {}, title), kids);
+const pct = b => b && b.cases ? Math.round(b.pass_rate * 100) + "%" : "n/a";
+const frac = b => b && b.cases ? `${b.passed} of ${b.cases}` : "no cases";
+const mark = ok => h("span", { className: "mark " + (ok ? "pass" : "fail") }, ok ? "✓ Pass" : "✕ Fail");
+const TYPES = { answerable: "Answerable", edge_ambiguous: "Reworded", edge_multi_doc: "Multi-document", out_of_scope: "Must refuse", tool: "Tool use" };
+const typeName = t => TYPES[t] || t;
+const table = (head, rows) => h("div", { className: "scroll" }, h("table", {},
+  h("thead", {}, h("tr", {}, head.map(x => h("th", {}, x)))),
+  h("tbody", {}, rows.map(r => h("tr", {}, r.map(c => h("td", {}, c)))))));
+async function busy(btn, label, fn) {
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = label;
+  try { return await fn(); } finally { btn.disabled = false; btn.textContent = old; }
+}
+
+// ---------------------------------------------------------------- sidebar
+let runs = [], current = null, status = null, screen = 0;
+async function loadRuns() {
+  runs = await api("/api/runs");
+  $("runs").replaceChildren(...runs.map(r => h("button", { onclick: () => openRun(r.id), "aria-current": String(r.id === current) },
+    h("span", {}, r.title),
+    h("span", { className: "small" }, r.name),
+    h("span", { className: "small" }, !r.complete ? "Did not finish"
+      : `${r.backend === "offline" ? "No model" : r.model} · ${frac(r.summary.all)} passed`))));
+}
+$("new").onclick = () => newAgent();
+
+// ---------------------------------------------------------------- new agent
+async function newAgent() {
+  const me = ++screen;
+  current = null; await loadRuns();
+  status = await api("/api/status");
+  if (me !== screen) return;
+  const src = { demo: null, files: [], draft: null };
+  let interview = null;
+  const oll = status.ollama;
+
+  const brief = h("textarea", { rows: 5, placeholder: "I need an assistant that answers HR policy questions for our office staff…" });
+  const notes = h("textarea", { rows: 5, placeholder: "Users, tone, topics it must cover, topics it must refuse…" });
+  const name = h("input", { type: "text", placeholder: "my_agent" });
+  const fileList = h("ul", { className: "files" });
+  const picker = h("input", { type: "file", multiple: true, hidden: true, accept: status.supported.join(",") });
+  const drop = h("label", { className: "drop" }, "Drop files here or ", h("u", {}, "choose files"),
+    h("div", { className: "small" }, status.supported.join("  ")), picker);
+  const resetInterview = () => { interview = null; qBox.replaceChildren(); notesField.hidden = false; };
+  function drawFiles() {
+    fileList.replaceChildren(...src.files.map((f, i) => h("li", {}, f.name || f,
+      !src.demo && h("button", { "aria-label": "Remove " + f.name, onclick: () => { src.files.splice(i, 1); src.draft = null; drawFiles(); } }, "✕"))));
+  }
+  function addFiles(list) {
+    if (src.demo) { src.demo = null; src.files = []; }
+    src.files.push(...list); src.draft = null; resetInterview(); drawFiles();
+  }
+  picker.onchange = () => { addFiles(picker.files); picker.value = ""; };
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
+  function loadDemo(key) {
+    const d = status.demos[key];
+    Object.assign(src, { demo: key, files: [...d.files], draft: null });
+    brief.value = d.brief; notes.value = d.notes; resetInterview(); drawFiles();
+    let n = 1; const taken = new Set(runs.map(r => r.name));
+    while (taken.has(`${key}_${n}`)) n++;
+    name.value = `${key}_${n}`;
+  }
+
+  // engine
+  const model = h("input", { type: "text", list: "models", value: oll.models.includes("qwen2.5:7b") || !oll.models.length ? "qwen2.5:7b" : oll.models[0] });
+  const judge = h("input", { type: "text", list: "models", value: oll.models.find(m => m !== model.value && !/embed/.test(m)) || "" });
+  const host = h("input", { type: "text", placeholder: oll.host });
+  const baseUrl = h("input", { type: "text", placeholder: "http://localhost:1234/v1" });
+  const key = h("input", { type: "password", autocomplete: "off" });
+  const backend = h("select", {}, h("option", { value: "ollama" }, "Ollama (local model)"),
+    h("option", { value: "openai" }, "OpenAI-compatible server"), h("option", { value: "offline" }, "No model (pipeline check only)"));
+  backend.value = oll.reachable ? "ollama" : "offline";
+  const engineNote = h("div");
+  const ollamaFields = h("div", {}, field("Ollama address", host, "Leave empty for the default."));
+  const openaiFields = h("div", { className: "grid2" }, field("Base URL", baseUrl), field("API key", key, "Kept in memory until you stop the server."));
+  const modelFields = h("div", { className: "grid2" }, field("Agent model", model),
+    field("Judge model", judge, "Use a different model so the agent does not grade itself."));
+  function drawEngine() {
+    const b = backend.value;
+    ollamaFields.hidden = b !== "ollama"; openaiFields.hidden = b !== "openai"; modelFields.hidden = b === "offline";
+    engineNote.replaceChildren(b === "offline"
+      ? note("warn", "Without a model, answers are sentences copied from the documents. Scores show that the pipeline works, not how good the agent is.")
+      : b === "ollama" && !oll.reachable ? note("warn", `Ollama is not running at ${oll.host}. Start it, then reload this page.`)
+      : b === "ollama" && !oll.models.length ? note("warn", "Ollama is running but has no models. Run: ollama pull qwen2.5:7b") : "");
+  }
+  backend.onchange = drawEngine; drawEngine();
+  const engine = () => ({ backend: backend.value, model: model.value, judge_model: judge.value, host: host.value, base_url: baseUrl.value, api_key: key.value });
+
+  // intake questions
+  const qBox = h("div", { className: "panel", style: "border:0;padding:0" });
+  const notesField = field("Notes", notes, "Used to answer the intake questions for you. Anything not covered is recorded as an assumption.");
+  const askBtn = h("button", { className: "btn", onclick: () => run(askBtn, "Preparing questions…", async () => {
+    const r = await api("/api/questions", { ...(await source()), ...engine(), brief: brief.value });
+    interview = r.questions.map(q => ({ question: q, answer: "" }));
+    notesField.hidden = true;
+    qBox.replaceChildren(...interview.map(x => field(x.question, h("input", { type: "text", oninput: e => { x.answer = e.target.value; } }))),
+      h("div", {}, h("button", { className: "btn", onclick: resetInterview }, "Use notes instead")));
+  }) }, "Ask me the questions instead");
+
+  // advanced
+  const iters = h("input", { type: "number", min: 0, max: 3, value: 3 });
+  const cases = h("input", { type: "number", min: 20, max: 80, value: 24 });
+  const seed = h("input", { type: "number", min: 0, value: 7 });
+  const against = h("select", {}, h("option", { value: "" }, "None"), runs.filter(r => r.complete).map(r => h("option", { value: r.id }, r.name)));
+  against.onchange = () => { brief.disabled = !!against.value; };
+  const box = (text, on) => { const i = h("input", { type: "checkbox", checked: !!on }); return [i, h("label", { className: "check" }, i, h("span", {}, text))]; };
+  const [review, reviewL] = box("Pause so I can edit the requirements");
+  const [strict, strictL] = box("Stop if a requested topic is not in the documents");
+  const [tour, tourL] = box("Try several system prompts and keep the best", true);
+
+  const err = h("div");
+  async function run(btn, label, fn) {
+    err.replaceChildren();
+    try { await busy(btn, label, fn); } catch (e) { err.replaceChildren(note("fail", e.message)); err.scrollIntoView({ block: "nearest" }); }
+  }
+  async function source() {
+    if (src.demo) return { demo: src.demo };
+    if (!src.draft) {
+      const files = await Promise.all(src.files.map(f => new Promise((ok, no) => {
+        const r = new FileReader();
+        r.onload = () => ok({ name: f.name, data: r.result.split(",")[1] || "" }); r.onerror = () => no(new Error("Could not read " + f.name));
+        r.readAsDataURL(f);
+      })));
+      src.draft = (await api("/api/draft", { files })).draft;
+    }
+    return { draft: src.draft };
+  }
+  const go = h("button", { className: "btn primary", onclick: () => run(go, "Starting…", async () => {
+    await api("/api/build", { ...(await source()), ...engine(), name: name.value, brief: brief.value, notes: notes.value, interview,
+      regress_against: against.value || null, max_iters: iters.value, n_cases: cases.value, seed: seed.value,
+      review: review.checked, strict_groundability: strict.checked, no_tournament: !tour.checked });
+    progress();
+  }) }, "Build agent");
+
+  show(
+    h("div", { className: "row between" }, h("h1", {}, "New agent"),
+      h("div", { className: "row" }, h("span", { className: "small" }, "Fill in a demo:"),
+        Object.keys(status.demos).map(k => h("button", { className: "btn", onclick: () => loadDemo(k) }, k.replace(/_/g, " ").replace(/^hr/, "HR"))))),
+    h("datalist", { id: "models" }, oll.models.map(m => h("option", { value: m }))),
+    panel("What it should do", field("Brief", brief, "One paragraph: who it is for and what it should answer."), field("Run name", name, "Letters, digits, - and _.")),
+    panel("Documents", drop, fileList),
+    panel("Preferences", notesField, qBox, h("div", {}, askBtn)),
+    panel("Engine", backend, engineNote, modelFields, ollamaFields, openaiFields),
+    h("details", { className: "panel" }, h("summary", {}, "More options"),
+      h("div", { className: "grid2", style: "margin-top:14px" }, field("Improvement rounds", iters, "0 to 3"), field("Test cases", cases, "20 to 80"), field("Random seed", seed),
+        field("Compare with an earlier run", against, "Rebuilds that run's brief on these documents and re-runs its old tests.")),
+      h("div", { style: "display:grid;gap:8px;margin-top:14px" }, reviewL, strictL, tourL)),
+    err, h("div", {}, go));
+}
+
+// ---------------------------------------------------------------- progress
+const STAGES = [["Loading documents", "Read the documents"], ["Intake interview", "Intake interview"], ["Requirements", "Requirements and document support"],
+  ["Agent generator", "Tools and retrieval"], ["Eval generator", "Write the test cases"], ["Prompt tournament", "Compare system prompts"],
+  ["Critic-optimizer", "Test and improve"], ["Regression", "Re-run the earlier tests"]];
+async function progress() {
+  const me = ++screen;
+  const list = h("ul", { className: "stages" }), log = h("pre", { className: "log", tabIndex: 0 }), reviewBox = h("div"), foot = h("div", { className: "row" });
+  const title = h("h1", {}, "Building…"), sub = h("p", { className: "small" });
+  const cancel = h("button", { className: "btn", onclick: () => api("/api/job/cancel", {}) }, "Cancel build");
+  show(h("div", { className: "row between" }, h("div", {}, title, sub), cancel), reviewBox, foot, panel("Stages", list), panel("Console", log));
+  let text = "", offset = 0, reviewing = false;
+  while (me === screen) {
+    let s;
+    try { s = await api("/api/job?since=" + offset); } catch (e) { foot.replaceChildren(note("fail", e.message)); await new Promise(r => setTimeout(r, 2000)); continue; }
+    if (me !== screen) return;
+    if (s.state === "none") return newAgent();
+    text += s.output; offset = s.offset;
+    if (s.output) { const end = log.scrollHeight - log.scrollTop - log.clientHeight < 40; log.append(s.output); if (end) log.scrollTop = log.scrollHeight; }
+    sub.textContent = s.run_id;
+    const seen = STAGES.filter(([k]) => text.includes("\n== " + k)), last = seen[seen.length - 1];
+    const count = [...text.matchAll(/\[(\d+)\/(\d+)\]/g)].pop();
+    list.replaceChildren(...STAGES.filter(x => seen.includes(x) || !["Regression", "Prompt tournament"].includes(x[0])).map(x => {
+      const now = x === last && ["running", "review"].includes(s.state), done = seen.includes(x) && !now && (x !== last || s.state === "done");
+      return h("li", { className: now ? "now" : done ? "done" : "" }, h("span", {}, done ? "✓" : now ? "●" : seen.includes(x) ? "✕" : "○"),
+        h("span", {}, x[1] + (now && count && /Critic|Regression/.test(x[0]) ? ` (case ${+count[1]} of ${count[2]})` : "")));
+    }));
+    if (s.state === "review" && !reviewing) { reviewing = true; reviewBox.replaceChildren(reviewForm(s.requirements, reviewBox)); }
+    if (["done", "failed", "cancelled"].includes(s.state)) {
+      cancel.remove(); loadRuns();
+      if (s.state === "done") return openRun(s.run_id);
+      title.textContent = s.state === "failed" ? "The build failed" : "Build cancelled";
+      foot.replaceChildren(s.state === "failed" ? note("fail", text.trim().split("\n").pop()) : "", h("button", { className: "btn", onclick: newAgent }, "Back to New agent"));
+      return;
+    }
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+function reviewForm(req, holder) {
+  const lines = a => h("textarea", { rows: Math.min(12, a.length + 1), value: a.join("\n") });
+  const must = lines(req.must_answer_topics), refuse = lines(req.must_refuse_topics), err = h("div");
+  const aud = h("input", { type: "text", value: req.audience }), tone = h("input", { type: "text", value: req.tone });
+  const split = t => t.value.split("\n");
+  const btn = h("button", { className: "btn primary", onclick: async () => {
+    try {
+      await busy(btn, "Saving…", () => api("/api/job/continue", { must_answer_topics: split(must), must_refuse_topics: split(refuse), audience: aud.value, tone: tone.value }));
+      holder.replaceChildren();
+    } catch (e) { err.replaceChildren(note("fail", e.message)); }
+  } }, "Save and continue");
+  return panel("Check the requirements", (req.warnings || []).map(w => note("warn", w)),
+    h("div", { className: "grid2" }, field("Must answer", must, "One topic per line."), field("Must refuse", refuse, "One topic per line."), field("Audience", aud), field("Tone", tone)),
+    err, h("div", {}, btn));
+}
+
+// ---------------------------------------------------------------- one run
+async function openRun(id) {
+  const me = ++screen;
+  current = id;
+  let r;
+  try { [r] = await Promise.all([api("/api/run?id=" + encodeURIComponent(id)), loadRuns()]); }
+  catch (e) { return show(note("fail", e.message)); }
+  if (me !== screen) return;
+  const meta = r.meta || {}, name = r.definition ? r.definition.name : id.split("/")[1];
+  const head = h("div", { className: "row between" }, h("div", {}, h("h1", {}, name),
+    h("p", { className: "small" }, [id, meta.backend === "offline" ? "no model" : meta.agent_model && `agent ${meta.agent_model}, judge ${meta.judge_model}`,
+      meta.started && meta.started.replace("T", " ")].filter(Boolean).join(" · "))),
+    h("a", { className: "btn", href: "/api/zip?id=" + encodeURIComponent(id) }, "Download run"));
+  if (!r.scorecard) return show(head, note("warn", "This run did not finish, so it has no agent to chat with. Build it again with the same name to replace it."));
+  const body = h("div", { style: "display:grid;gap:24px;grid-template-columns:minmax(0,1fr)" });
+  const tabs = { Results: results, Chat: chat, "Test cases": testCases, Requirements: requirements, Definition: definition, Reports: reports };
+  const made = {};
+  const bar = h("div", { className: "tabs", role: "tablist" }, Object.keys(tabs).map(t => h("button", { role: "tab", onclick: () => pick(t) }, t)));
+  function pick(t) {
+    for (const b of bar.children) b.setAttribute("aria-selected", String(b.textContent === t));
+    made[t] = made[t] || h("div", { style: "display:grid;gap:24px;grid-template-columns:minmax(0,1fr)" }, tabs[t](r));
+    body.replaceChildren(made[t]);
+  }
+  show(head, bar, body); pick("Results");
+}
+const kept = r => String(Math.max(...r.scorecard.iterations.filter(e => e.accepted).map(e => e.iteration)));
+
+function results(r) {
+  const s = r.scorecard.final_summary, fails = (r.iterations[kept(r)] || []).filter(x => !x.passed);
+  const score = (label, b, hint) => h("div", { className: "score" }, h("span", { className: "small" }, label), h("b", {}, pct(b)), h("span", {}, frac(b) + " passed"), h("div", { className: "small" }, hint));
+  const rounds = Object.keys(r.iterations).sort((a, b) => a - b), byId = {};
+  for (const i of rounds) for (const x of r.iterations[i]) (byId[x.case_id] = byId[x.case_id] || {})[i] = x.passed;
+  return [
+    r.meta.backend === "offline" && note("warn", "Built without a model. These scores show that the pipeline works, not how good the agent is."),
+    h("div", { className: "scores" }, score("Development cases", s.dev, "Used to improve the agent"), score("Holdout cases", s.holdout, "Never used for tuning"), score("All cases", s.all, "Both together")),
+    r.requirements && r.requirements.warnings.length > 0 && panel("Document support", r.requirements.warnings.map(w => note("warn", w))),
+    panel("What still fails", fails.length ? table(["Case", "Set", "Cause", "Question"], fails.map(f => [f.case_id, f.split === "dev" ? "Development" : "Holdout", f.failure_detail, f.question]))
+      : h("p", {}, "Nothing fails in the final version. Check the test cases before trusting that: the set may be too easy.")),
+    panel("Score by type", table(["Type", "Passed", "Rate"], Object.entries(s.by_type).map(([t, b]) => [typeName(t), frac(b), pct(b)]))),
+    panel("Improvement rounds", r.scorecard.iterations.map(e => h("p", {}, e.label === "stopped" ? `Stopped before round ${e.iteration}: ${e.stop_reason}.`
+      : e.iteration === 0 ? `Starting point: development ${frac(e.dev)}, holdout ${frac(e.holdout)}.`
+      : `Round ${e.iteration}: ${e.changes.map(c => c.fix.replace("fix_", "").replace(/_/g, " ")).join(" and ")}. Development ${frac(e.dev_before)} to ${frac(e.dev_after)}, holdout ${frac(e.holdout_before)} to ${frac(e.holdout_after)}. ${e.accepted ? "Kept." : "Reverted."}`)),
+      rounds.length > 1 && table(["Case", "Type", ...rounds.map(i => i === "0" ? "Start" : "Round " + i)], r.cases.map(c => [c.id, typeName(c.type), ...rounds.map(i => mark(byId[c.id] && byId[c.id][i]))]))),
+  ];
+}
+
+function testCases(r) {
+  const res = Object.fromEntries((r.iterations[kept(r)] || []).map(x => [x.case_id, x]));
+  const opt = (label, entries) => h("select", { "aria-label": label, style: "width:auto", onchange: draw }, entries.map(([v, t]) => h("option", { value: v }, t)));
+  const type = opt("Type", [["", "All types"], ...[...new Set(r.cases.map(c => c.type))].map(t => [t, typeName(t)])]);
+  const set = opt("Set", [["", "Both sets"], ["dev", "Development"], ["holdout", "Holdout"]]);
+  const out = opt("Result", [["", "Pass and fail"], ["fail", "Failing"], ["pass", "Passing"]]);
+  const list = h("div");
+  function draw() {
+    const rows = r.cases.filter(c => (!type.value || c.type === type.value) && (!set.value || c.split === set.value) && (!out.value || (out.value === "pass") === res[c.id].passed));
+    list.replaceChildren(...(rows.length ? rows.map(c => {
+      const x = res[c.id], dl = [["Agent's answer", x.answer], ["Expected", c.expected_behavior === "refuse" ? "A refusal" : c.key_facts.join("; ")],
+        ["Cited", x.citations.join(", ") || "nothing"], ["Sources", (c.source_chunks || c.expected_sources).join(", ")], ["Tools used", x.tools_used.join(", ")], ["Why it failed", x.failure_detail],
+        ["Details", `${typeName(c.type)}, ${c.split === "dev" ? "development" : "holdout"} set, written by ${c.generated_by}`]].filter(p => p[1]);
+      return h("details", { className: "case" }, h("summary", {}, mark(x.passed), h("span", { className: "small" }, c.id), h("span", { className: "q" }, c.question)),
+        h("dl", { className: "facts" }, dl.map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)])));
+    }) : [h("p", { className: "small" }, "No cases match these filters.")]));
+  }
+  draw();
+  return [h("div", { className: "row" }, type, set, out), h("section", { className: "panel" }, list)];
+}
+
+function chat(r) {
+  const history = [], log = h("div", { className: "chat", "aria-live": "polite" }), input = h("input", { type: "text", "aria-label": "Question", placeholder: "Ask the agent something" });
+  const offline = h("input", { type: "checkbox", checked: r.definition.model.backend === "offline", disabled: r.definition.model.backend === "offline" });
+  const send = h("button", { className: "btn primary" }, "Send");
+  const examples = h("div", { className: "row" }, r.requirements.must_answer_topics.slice(0, 2).concat(r.requirements.ungroundable_topics.slice(0, 1))
+    .map(t => h("button", { type: "button", className: "btn", onclick: () => { input.value = `What is the rule on ${t}?`; form.requestSubmit(); } }, t)));
+  async function ask(e) {
+    e.preventDefault();
+    const q = input.value.trim(); if (!q || send.disabled) return;
+    log.append(h("div", { className: "msg me" }, q)); input.value = "";
+    try {
+      const a = await busy(send, "Thinking…", () => api("/api/chat", { id: r.id, question: q, history, offline: offline.checked }));
+      history.push({ question: q, answer: a.answer });
+      const used = a.trace.retrieved.filter(x => a.citations.includes(x.chunk_id));
+      log.append(h("div", { className: "msg bot" }, a.refused && h("div", {}, h("span", { className: "mark warn" }, "Declined")), h("div", {}, a.answer),
+        a.tool_calls.length > 0 && h("details", {}, h("summary", { className: "small" }, "Tools: " + a.tool_calls.map(t => t.tool).join(", ")), h("pre", {}, JSON.stringify(a.tool_calls, null, 1))),
+        used.length > 0 && h("details", {}, h("summary", { className: "small" }, "Sources: " + a.citations.join(", ")), used.map(u => h("blockquote", {}, u.text)))));
+    } catch (x) { log.append(note("fail", x.message)); }
+    log.lastChild.scrollIntoView({ block: "nearest" }); input.focus();
+  }
+  const form = h("form", { className: "row", style: "flex-wrap:nowrap", onsubmit: ask }, input, send);
+  return h("section", { className: "panel" }, log, examples, form,
+    h("label", { className: "check small" }, offline, h("span", {}, "Answer without a model (copies the closest sentences from the documents)")));
+}
+
+function requirements(r) {
+  const q = r.requirements, ul = a => a.length ? h("ul", {}, a.map(x => h("li", {}, x))) : h("p", {}, "None");
+  const cls = { supported: "pass", "tool-backed": "pass", partial: "warn", unsupported: "fail" };
+  return [panel("Scope", h("p", {}, q.scope), h("p", {}, "Audience: " + q.audience), h("p", {}, "Tone: " + q.tone)),
+    h("div", { className: "grid2" }, panel("Must answer", ul(q.must_answer_topics)), panel("Must refuse", ul(q.must_refuse_topics))),
+    panel("Do the documents support each request?", table(["Request", "Support", "Evidence", "Reason"], q.groundability.map(g => [g.item, h("span", { className: "mark " + cls[g.status] }, g.status), g.evidence.slice(0, 2).join(", ") || "none", g.reason || ""]))),
+    q.assumptions.length > 0 && panel("Assumptions", ul(q.assumptions))];
+}
+
+function definition(r) {
+  const d = r.definition, p = d.retrieval;
+  return [panel("Tools", table(["Tool", "Attached", "Reason"], d.tool_decisions.map(t => [t.name, t.attached ? "Yes" : "No", t.reason]))),
+    panel("Retrieval", h("p", {}, `${p.top_k} passages of up to ${p.chunk_size} words. Questions below ${p.min_coverage} coverage are declined.`)),
+    panel("System prompt", h("pre", {}, d.system_prompt)),
+    h("details", { className: "panel" }, h("summary", {}, "Full definition (JSON)"), h("pre", { style: "margin-top:14px" }, JSON.stringify(d, null, 2)))];
+}
+
+function reports(r) {
+  const names = Object.keys(r.reports).sort((a, b) => (b === "REPORT") - (a === "REPORT")), out = h("div", { className: "panel" });
+  const pick = h("select", { "aria-label": "Report", style: "width:auto", onchange: draw }, names.map(n => h("option", { value: n }, n + ".md")));
+  function draw() { out.replaceChildren(markdown(r.reports[pick.value])); }
+  draw();
+  return [h("div", {}, pick), out];
+}
+// Just the Markdown that ForgeAI's own reports use: headings, lists, tables, quotes, bold, italics and code.
+function inline(t) {
+  return t.split(/(`[^`]+`|\*\*.+?\*\*|(?<![\w])_[^_]+_(?![\w]))/).map(x => x.startsWith("`") && x.length > 2 ? h("code", {}, x.slice(1, -1))
+    : x.startsWith("**") && x.length > 4 ? h("strong", {}, inline(x.slice(2, -2))) : /^_.+_$/.test(x) ? h("em", {}, x.slice(1, -1)) : x);
+}
+function markdown(src) {
+  const box = h("div", { className: "md" }), L = src.split("\n");
+  for (let i = 0; i < L.length; i++) {
+    const s = L[i]; let m;
+    if (!s.trim()) continue;
+    if ((m = s.match(/^(#{1,3}) (.*)/))) box.append(h("h" + m[1].length, {}, inline(m[2])));
+    else if (s.startsWith("|")) {
+      const rows = []; while (i < L.length && L[i].startsWith("|")) rows.push(L[i++].slice(1).replace(/\|\s*$/, "").split("|").map(c => c.trim())); i--;
+      box.append(table(rows[0].map(inline), rows.slice(2).map(r => r.map(c => c.split("<br>").flatMap((p, k) => [k ? h("br") : null, ...inline(p)]).filter(x => x != null)).map(c => h("span", {}, c)))));
+    } else if (/^\s*- /.test(s)) {
+      const items = []; while (i < L.length && /^\s*- /.test(L[i])) items.push(h("li", {}, inline(L[i++].replace(/^\s*- /, "")))); i--;
+      box.append(h("ul", {}, items));
+    } else if (s.startsWith("> ")) box.append(note("warn", inline(s.slice(2))));
+    else box.append(h("p", {}, inline(s)));
+  }
+  return box;
+}
+
+// ---------------------------------------------------------------- start
+(async () => {
+  try {
+    const job = await api("/api/job");
+    if (["running", "review"].includes(job.state)) { await loadRuns(); return progress(); }
+    await newAgent();
+  } catch (e) { show(note("fail", e.message)); }
+})();
+</script>
+</body>
+</html>

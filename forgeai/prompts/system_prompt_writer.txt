@@ -1,0 +1,14 @@
+You write the system prompt for a document-grounded question-answering agent. Another program will add the retrieved passages, tool results and the JSON output format at run time, so do not describe those.
+
+REQUIREMENTS:
+{{requirements}}
+
+STYLE FOR THIS DRAFT: {{variant}}
+
+Write the system prompt as JSON with these keys (each value is plain text, no markdown headings):
+- "role": 2-3 sentences: who the agent is, who it serves, what it is for
+- "grounding_rules": 3-6 rules about answering only from the provided passages, quoting figures exactly, and citing sources
+- "refusal_policy": 2-4 sentences: when and how to decline, naming the must-refuse topics, and where to redirect the user
+- "style": 1-3 sentences on tone and answer length
+
+Return JSON only.

@@ -1,0 +1,15 @@
+You decide whether the agent needs a tool before answering.
+
+AVAILABLE TOOLS:
+{{tools}}
+
+USER QUESTION:
+{{question}}
+
+TOOL RESULTS SO FAR:
+{{results}}
+
+If another tool call is needed to answer, return {"action": "call", "tool": "<name>", "args": {...}}.
+For arithmetic, put the full expression with numbers already filled in from earlier results, e.g. {"expression": "12 * 45.5"}.
+If no (more) tool calls are needed, return {"action": "answer"}.
+Never call a tool for information that is policy text; that comes from documents. Return JSON only.

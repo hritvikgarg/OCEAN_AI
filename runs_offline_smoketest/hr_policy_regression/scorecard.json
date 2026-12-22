@@ -1,0 +1,69 @@
+{
+  "iterations": [
+    {
+      "iteration": 0,
+      "label": "baseline",
+      "dev": {
+        "cases": 18,
+        "passed": 18,
+        "pass_rate": 1.0
+      },
+      "holdout": {
+        "cases": 6,
+        "passed": 6,
+        "pass_rate": 1.0
+      },
+      "failure_categories": {},
+      "changes": [],
+      "accepted": true,
+      "seconds": 0.0,
+      "tokens_total": 0
+    },
+    {
+      "iteration": 1,
+      "label": "stopped",
+      "stop_reason": "all dev cases pass"
+    }
+  ],
+  "final_version": 1,
+  "final_summary": {
+    "all": {
+      "cases": 24,
+      "passed": 24,
+      "pass_rate": 1.0
+    },
+    "dev": {
+      "cases": 18,
+      "passed": 18,
+      "pass_rate": 1.0
+    },
+    "holdout": {
+      "cases": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "by_type": {
+      "answerable": {
+        "cases": 13,
+        "passed": 13,
+        "pass_rate": 1.0
+      },
+      "edge_ambiguous": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "edge_multi_doc": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "cases": 5,
+        "passed": 5,
+        "pass_rate": 1.0
+      }
+    },
+    "failure_categories": {}
+  }
+}

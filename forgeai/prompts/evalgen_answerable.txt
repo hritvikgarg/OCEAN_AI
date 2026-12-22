@@ -1,0 +1,9 @@
+You write test questions for a document question-answering agent used by {{audience}}.
+
+PASSAGE (from document "{{doc}}"):
+{{passage}}
+
+Write ONE realistic question a user would ask that this passage answers. The question must not copy the answer into itself.
+Then list 1 to 3 key facts: short phrases (at most 10 words each) COPIED EXACTLY from the passage that a correct answer must contain. Prefer numbers, durations, amounts, names and conditions.
+
+Return JSON only: {"question": "...", "key_facts": ["...", "..."]}

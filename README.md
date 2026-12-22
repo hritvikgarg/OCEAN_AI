@@ -4,7 +4,9 @@ ForgeAI takes a one-paragraph brief and a folder of documents and, unattended, p
 
 It is built for a small, imperfect local model (default `qwen2.5:7b` via Ollama). The guiding idea: **every stage that uses the LLM is wrapped in deterministic checks that catch it lying**, and every LLM step has a validated fallback, so a bad model reply degrades one stage instead of corrupting the run.
 
-> Setup, commands and the review-day procedure are in **[HowToUse.md](HowToUse.md)**.
+> Setup, commands and the review-day procedure are in **[HowToUse.md](HowToUse.md)**. To start the web UI, double-click `start_ui.bat` on Windows or run `python ui.py`.
+
+**Status of the evidence:** this package contains offline results only (`runs_offline_smoketest/`, no language model). They show that the pipeline runs, not that the agents are good. Create the real-model results in `runs/` with `scripts/run_demos`.
 
 ## Pipeline
 
@@ -35,8 +37,8 @@ brief + docs
 | Intake LLM invents preferences | Unattended answers may only come from the requester's notes; otherwise "no preference" is recorded as an assumption |
 | Brief asks for something the documents cannot support | Groundability guard: IDF-weighted coverage, out-of-vocabulary subject terms, missing key phrases, plus an LLM verdict; the more conservative reading wins. Tool-backed topics count only if the CSV actually holds that data |
 | Factory attaches tools "just in case" | A tool needs keyword evidence in the requirements (negations like "no weather data" ignored), CSV tools need a CSV, and the LLM's vote cannot add a tool without evidence |
-| Eval generator writes untestable cases | Key facts must literally occur in the source passage; answer-leaking and near-duplicate questions are rejected; out-of-scope drafts the documents actually cover are rejected; tool-case answers are computed from the data, not by the LLM |
-| Optimizer overfits the tests | Stratified dev/holdout split (paraphrases inherit their parent's split); decisions use dev only; holdout reported every iteration |
+| Eval generator writes untestable cases | Key facts must literally occur in the source passage and carry their unit ("24 days", never a bare "24"); answer-leaking and near-duplicate questions are rejected; out-of-scope drafts the documents actually cover are rejected; tool-case answers are computed from the data, not by the LLM |
+| Optimizer overfits the tests | Dev/holdout split by evidence: cases that share a source passage, CSV record or parent question always land on the same side, and REPORT.md states the result of that check; decisions use dev only; holdout reported every iteration |
 | Optimizer smuggles answers into the prompt | New rules and synonyms containing any eval key fact are rejected; synonyms must exist in the corpus vocabulary |
 | Agent cites passages it never saw | Runtime drops citations not in the provided chunks and records a contract violation |
 | Agent invents figures | Judge flags any number in the answer that is absent from the retrieved context, tool results and question |
@@ -62,6 +64,7 @@ Each fix is a small diff to the definition, logged with what changed, why, the f
 ```
 forge.py                 CLI: build | eval | regress
 chat.py                  generic chat runner for any agent_definition.json
+ui.py, start_ui.bat      local web UI: build, inspect and chat in the browser
 forgeai/
   llm.py                 Ollama / OpenAI-compatible / offline backends, token budget accounting
   docs.py                PDF/MD/TXT/CSV/DOCX/JSON loading, section-aware chunking
@@ -75,13 +78,14 @@ forgeai/
   optimizer.py           critic-optimizer loop and targeted fixes
   report.py              requirements.md, scorecard.md, iteration_log.md, REPORT.md
   factory.py             orchestration, eval-only and regression modes
+  webui.py, web/         web UI server (standard library) and page
   prompts/*.txt          every prompt the factory uses (including the eval generation prompts)
 demos/hr_policy/         brief, requester notes, 3 policy PDFs, revised docs for regression, synthesis prompt
 demos/ship_spares/       brief, requester notes, catalogue CSV + 4 PDFs, synthesis prompt
 baselines/               hand-written HR agent (factory vs human stretch goal)
 scripts/                 run_demos.bat / .sh, compare_baseline.py, make_demo_pdfs.py
 tests/                   unit + end-to-end tests (offline and scripted fake LLM)
-runs/                    artifacts of the two demonstration runs (created by scripts/run_demos)
+runs/                    real-model runs; empty until you run scripts/run_demos or build in the UI
 runs_offline_smoketest/  the same pipeline run with no model at all (proves end-to-end wiring)
 ```
 
@@ -92,13 +96,16 @@ runs_offline_smoketest/  the same pipeline run with no model at all (proves end-
 - **Human checkpoint**: `--review` pauses after requirements so the requester can edit `requirements.json`.
 - **Factory vs human baseline**: `baselines/hr_policy_human/agent_definition.json` scored on the factory's eval set; `BASELINE_COMPARISON.md`.
 - **Regression mode**: `forge.py regress` regenerates the agent on changed documents and re-runs the old eval set (`REGRESSION.md`); demo uses a revised leave policy.
-- Not implemented: web UI and hosting.
+- **Web UI**: `ui.py`, for this computer only.
+- Not implemented: hosting.
 
 ## Honest limitations
 
 - Retrieval is BM25 only; vocabulary gaps are bridged by the optimizer's synonym map, not embeddings.
 - Eval cases come from the same documents the agent reads, so they test grounding and refusal, not document correctness.
 - Questions about today's date or live weather are not auto-tested because their answers change.
+- The optimizer has not yet been shown to improve an agent with a real model. In the offline HR run its one change was reverted; `tests/test_fixes.py` shows it recovering from a deliberately broken retrieval setting.
+- Offline test questions are document sentences with one fact replaced by "how many days", "what amount" and so on. They are clear, but close to the source wording.
 - The offline smoke-test numbers are not quality numbers: the extractive fallback answers questions that the heuristic generator derived from the same sentences.
 
 ## Documents

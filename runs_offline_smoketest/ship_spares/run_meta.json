@@ -1,0 +1,31 @@
+{
+  "forgeai_version": "1.0.0",
+  "run_name": "ship_spares",
+  "started": "2026-12-22T04:57:03",
+  "backend": "offline",
+  "agent_model": "none (offline)",
+  "judge_model": "none (offline)",
+  "seed": 7,
+  "host": null,
+  "base_url": null,
+  "max_iters": 3,
+  "n_cases": 24,
+  "split_overlaps": [],
+  "finished": "2026-12-22T04:57:03",
+  "usage": {
+    "budget_tokens": 2000000,
+    "calls": 0,
+    "failed_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "seconds": 0.0,
+    "by_stage": {}
+  },
+  "judge_stats": {
+    "llm_fact_checks": 0,
+    "llm_order_disagreements": 0,
+    "llm_quote_rejections": 0,
+    "llm_facts_accepted": 0
+  }
+}

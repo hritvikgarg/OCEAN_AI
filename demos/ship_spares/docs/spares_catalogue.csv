@@ -1,0 +1,37 @@
+part_no,description,equipment,maker,unit,unit_price_usd,stock_qty,warehouse,lead_time_days,supplier_id,min_order_qty
+MEP-1001,Fuel injection valve nozzle,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,piece,412.50,18,Singapore,21,SUP-01,2
+MEP-1002,Exhaust valve spindle,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,piece,3860.00,2,Singapore,45,SUP-01,1
+MEP-1003,Piston ring set (4 rings),Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,set,1295.00,6,Singapore,30,SUP-01,1
+MEP-1004,Cylinder liner O-ring kit,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,kit,186.00,25,Singapore,14,SUP-01,5
+MEP-1005,Starting air valve overhaul kit,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,kit,640.00,4,Singapore,28,SUP-01,1
+AUX-2001,Fuel injector complete,Auxiliary engine Yanmar 6EY18,Yanmar,piece,955.00,8,Mumbai,10,SUP-02,1
+AUX-2002,Cylinder head gasket,Auxiliary engine Yanmar 6EY18,Yanmar,piece,74.00,40,Mumbai,7,SUP-02,10
+AUX-2003,Lube oil filter element,Auxiliary engine Yanmar 6EY18,Yanmar,piece,38.50,120,Mumbai,5,SUP-02,20
+AUX-2004,Turbocharger cartridge assembly,Auxiliary engine Yanmar 6EY18,Yanmar,piece,7420.00,1,Mumbai,60,SUP-02,1
+AUX-2005,Fresh water pump mechanical seal,Auxiliary engine Yanmar 6EY18,Yanmar,piece,265.00,12,Mumbai,10,SUP-02,2
+PUR-3001,Fuel oil purifier bowl gasket set,Purifier Alfa Laval S821,Alfa Laval,set,148.00,30,Hamburg,12,SUP-03,5
+PUR-3002,Purifier vertical shaft bearing kit,Purifier Alfa Laval S821,Alfa Laval,kit,1120.00,3,Hamburg,35,SUP-03,1
+PUR-3003,Purifier operating water valve,Purifier Alfa Laval S821,Alfa Laval,piece,530.00,5,Hamburg,20,SUP-03,1
+PUR-3004,Purifier intermediate service kit,Purifier Alfa Laval S821,Alfa Laval,kit,890.00,7,Hamburg,15,SUP-03,1
+PMP-4001,Ballast pump impeller,Ballast pump Shinko GVD200,Shinko,piece,1340.00,2,Singapore,40,SUP-01,1
+PMP-4002,Ballast pump mechanical seal,Ballast pump Shinko GVD200,Shinko,piece,420.00,6,Singapore,18,SUP-01,2
+PMP-4003,Fire pump wear ring set,Fire pump Shinko RVP160,Shinko,set,310.00,4,Singapore,25,SUP-01,1
+PMP-4004,Bilge pump diaphragm,Bilge pump Taiko,Taiko Kikai,piece,96.00,15,Mumbai,9,SUP-02,5
+CMP-5001,Main air compressor valve plate kit,Air compressor Sperre HV2/200,Sperre,kit,725.00,5,Hamburg,21,SUP-03,1
+CMP-5002,Compressor piston ring set,Air compressor Sperre HV2/200,Sperre,set,268.00,9,Hamburg,21,SUP-03,2
+CMP-5003,Compressor unloader valve,Air compressor Sperre HV2/200,Sperre,piece,455.00,3,Hamburg,24,SUP-03,1
+ELE-6001,Generator automatic voltage regulator,Generator Taiyo FE,Taiyo Electric,piece,2180.00,2,Singapore,30,SUP-01,1
+ELE-6002,Main switchboard air circuit breaker 1600A,Main switchboard,Terasaki,piece,6950.00,0,Singapore,75,SUP-01,1
+ELE-6003,Navigation light LED module,Navigation lights,Daeyang,piece,142.00,22,Mumbai,8,SUP-02,4
+ELE-6004,Emergency battery 12V 100Ah,Emergency power,Exide Marine,piece,188.00,16,Mumbai,6,SUP-02,2
+DCK-7001,Mooring winch brake lining set,Mooring winch,Kawasaki,set,980.00,4,Singapore,35,SUP-01,1
+DCK-7002,Hydraulic hose assembly 1 inch 2m,Deck crane hydraulics,Parker,piece,128.00,30,Mumbai,7,SUP-02,5
+DCK-7003,Hatch cover rubber packing 20m roll,Hatch covers,MacGregor,roll,640.00,10,Hamburg,18,SUP-03,1
+DCK-7004,Lifeboat release hook overhaul kit,Lifeboat davit,Viking Norsafe,kit,1580.00,2,Hamburg,28,SUP-03,1
+NAV-8001,Radar magnetron,X-band radar JRC JMA-5300,JRC,piece,1450.00,3,Singapore,21,SUP-01,1
+NAV-8002,Gyro compass sensitive element,Gyro compass Tokyo Keiki TG-8000,Tokyo Keiki,piece,8900.00,0,Singapore,90,SUP-01,1
+NAV-8003,ECDIS backup power supply unit,ECDIS Furuno FMD-3200,Furuno,piece,1230.00,2,Singapore,25,SUP-01,1
+SAF-9001,Fire detector smoke head,Fire detection system,Consilium,piece,165.00,35,Mumbai,10,SUP-02,6
+SAF-9002,SCBA cylinder 6.8L composite,Breathing apparatus,Drager,piece,720.00,6,Hamburg,20,SUP-03,2
+SAF-9003,Immersion suit adult universal,Life-saving appliances,Viking,piece,345.00,12,Hamburg,14,SUP-03,4
+SAF-9004,EPIRB battery pack,EPIRB McMurdo E5,McMurdo,piece,410.00,5,Singapore,15,SUP-01,1

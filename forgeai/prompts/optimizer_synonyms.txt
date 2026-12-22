@@ -1,0 +1,10 @@
+Users of a document search system used words that do not appear in the documents, so retrieval missed. For the user questions below, map the user's terms to the vocabulary the documents use.
+
+USER QUESTIONS THAT FAILED RETRIEVAL:
+{{questions}}
+
+SECTION HEADINGS AND KEY TERMS IN THE DOCUMENTS:
+{{vocab}}
+
+Return JSON only: {"expansions": {"user term": ["document term", "document term"]}}
+Use at most 8 user terms. Only map to terms that plausibly appear in the documents.

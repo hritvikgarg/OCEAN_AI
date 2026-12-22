@@ -1,0 +1,13 @@
+You choose tools for an agent. Attach a tool ONLY if the requirements clearly need it. Attaching an unneeded tool is a defect (for example, a weather tool on an HR policy agent).
+
+REQUIREMENTS:
+{{requirements}}
+
+DOCUMENT FOLDER:
+{{folder}}
+
+AVAILABLE TOOLS:
+{{tools}}
+
+Return JSON only: {"tools": [{"name": "tool_name", "reason": "which requirement needs it"}]}
+Return {"tools": []} if no tool is needed.

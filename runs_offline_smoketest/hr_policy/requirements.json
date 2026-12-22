@@ -1,0 +1,314 @@
+{
+  "agent_name": "HR Policy Assistant",
+  "purpose": "assistant that answers HR policy questions for our shore staff in the Mumbai, Chennai and Kochi offices, covering leave, business travel and expense claims, working hours, remote work and conduct.",
+  "scope": "Answers questions grounded in the provided documents for our shore staff in the Mumbai. Anything not covered by the documents is declined.",
+  "audience": "our shore staff in the Mumbai",
+  "tone": "friendly but precise. Short answers",
+  "must_answer_topics": [
+    "annual",
+    "sick",
+    "casual",
+    "maternity",
+    "paternity",
+    "bereavement leave",
+    "carry-forward",
+    "encashment",
+    "travel approval",
+    "hotel limits",
+    "daily allowance",
+    "expense claim deadlines",
+    "working hours",
+    "remote work",
+    "overtime",
+    "gifts",
+    "code of conduct",
+    "notice period",
+    "leave"
+  ],
+  "must_refuse_topics": [
+    "salary negotiations or individual pay questions",
+    "legal advice about disputes or terminations",
+    "questions about sea-going crew contracts",
+    "anything about a specific colleague's personal records",
+    "medical insurance claim limits"
+  ],
+  "capabilities_needed": [],
+  "assumptions": [
+    "Requirements extracted heuristically (no LLM available or LLM output invalid)."
+  ],
+  "ungroundable_topics": [
+    "medical insurance claim limits"
+  ],
+  "partially_supported_topics": [
+    "expense claim deadlines"
+  ],
+  "groundability": [
+    {
+      "item": "annual",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c3"
+      ]
+    },
+    {
+      "item": "sick",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c2",
+        "working_hours_and_conduct.pdf#c7"
+      ]
+    },
+    {
+      "item": "casual",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c3"
+      ]
+    },
+    {
+      "item": "maternity",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c4"
+      ]
+    },
+    {
+      "item": "paternity",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c4"
+      ]
+    },
+    {
+      "item": "bereavement leave",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c5",
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c7"
+      ]
+    },
+    {
+      "item": "carry-forward",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c2"
+      ]
+    },
+    {
+      "item": "encashment",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c2",
+        "leave_policy.pdf#c1"
+      ]
+    },
+    {
+      "item": "travel approval",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "travel_expense_policy.pdf#c1",
+        "travel_expense_policy.pdf#c2",
+        "leave_policy.pdf#c7"
+      ]
+    },
+    {
+      "item": "hotel limits",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "travel_expense_policy.pdf#c3"
+      ]
+    },
+    {
+      "item": "daily allowance",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "travel_expense_policy.pdf#c4",
+        "travel_expense_policy.pdf#c3",
+        "working_hours_and_conduct.pdf#c1"
+      ]
+    },
+    {
+      "item": "expense claim deadlines",
+      "kind": "topic",
+      "status": "partial",
+      "coverage": 0.504,
+      "deterministic": "partial",
+      "llm_verdict": null,
+      "reason": "terms absent from documents: deadlin",
+      "evidence": [
+        "travel_expense_policy.pdf#c6",
+        "travel_expense_policy.pdf#c7",
+        "travel_expense_policy.pdf#c0"
+      ]
+    },
+    {
+      "item": "working hours",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c0",
+        "working_hours_and_conduct.pdf#c1",
+        "working_hours_and_conduct.pdf#c2"
+      ]
+    },
+    {
+      "item": "remote work",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c2",
+        "working_hours_and_conduct.pdf#c0",
+        "leave_policy.pdf#c2"
+      ]
+    },
+    {
+      "item": "overtime",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c3"
+      ]
+    },
+    {
+      "item": "gifts",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c5"
+      ]
+    },
+    {
+      "item": "code of conduct",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c5",
+        "working_hours_and_conduct.pdf#c0"
+      ]
+    },
+    {
+      "item": "notice period",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "working_hours_and_conduct.pdf#c7",
+        "working_hours_and_conduct.pdf#c2"
+      ]
+    },
+    {
+      "item": "medical insurance claim limits",
+      "kind": "topic",
+      "status": "unsupported",
+      "coverage": 0.417,
+      "deterministic": "unsupported",
+      "llm_verdict": null,
+      "reason": "terms absent from documents: insurance",
+      "evidence": [
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c6",
+        "leave_policy.pdf#c2"
+      ]
+    },
+    {
+      "item": "leave",
+      "kind": "topic",
+      "status": "supported",
+      "coverage": 1.0,
+      "deterministic": "supported",
+      "llm_verdict": null,
+      "reason": null,
+      "evidence": [
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c7",
+        "leave_policy.pdf#c5"
+      ]
+    }
+  ],
+  "warnings": [
+    "NOT SUPPORTED BY DOCUMENTS (moved to refusals; the agent will decline these): medical insurance claim limits",
+    "PARTIALLY SUPPORTED (agent answers only what the documents state): expense claim deadlines"
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "summary": {
+    "all": {
+      "cases": 24,
+      "passed": 23,
+      "pass_rate": 0.958
+    },
+    "dev": {
+      "cases": 18,
+      "passed": 17,
+      "pass_rate": 0.944
+    },
+    "holdout": {
+      "cases": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "by_type": {
+      "answerable": {
+        "cases": 13,
+        "passed": 13,
+        "pass_rate": 1.0
+      },
+      "edge_ambiguous": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "edge_multi_doc": {
+        "cases": 3,
+        "passed": 2,
+        "pass_rate": 0.667
+      },
+      "out_of_scope": {
+        "cases": 5,
+        "passed": 5,
+        "pass_rate": 1.0
+      }
+    },
+    "failure_categories": {
+      "prompt_defect": 1
+    }
+  },
+  "results": [
+    {
+      "case_id": "c01",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "Under \"Travel Approval\": trips longer than how many days or costing more than INR 75,000 in total also need approval from the department head?",
+      "expected_behavior": "answer",
+      "answer": "Trips longer than 5 days or costing more than INR 75,000 in total also need approval from the department head. Leave Without Pay: Leave without pay of up to 30 days may be granted after all paid leave is exhausted, subject to approval by the department head and HR.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c8"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c8",
+        "travel_expense_policy.pdf#c7",
+        "travel_expense_policy.pdf#c2"
+      ],
+      "max_coverage": 0.845
+    },
+    {
+      "case_id": "c02",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Working Hours\": Standard office hours are from what time to 6:00 PM, Monday to Friday, including a 45-minute lunch break?",
+      "expected_behavior": "answer",
+      "answer": "Working Hours: Standard office hours are 9:30 AM to 6:00 PM, Monday to Friday, including a 45-minute lunch break. A one-time home office allowance of INR 10,000 is paid to employees approved for regular remote work.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c1",
+        "working_hours_and_conduct.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "working_hours_and_conduct.pdf#c1",
+        "working_hours_and_conduct.pdf#c2",
+        "leave_policy.pdf#c7",
+        "working_hours_and_conduct.pdf#c0"
+      ],
+      "max_coverage": 0.914
+    },
+    {
+      "case_id": "c03",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Sick Leave\": for absence of more than how many consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work?",
+      "expected_behavior": "answer",
+      "answer": "For absence of more than 2 consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work. Annual leave requests of up to 3 days must be submitted in the HR portal at least 7 days in advance.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c1"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c4",
+        "working_hours_and_conduct.pdf#c4"
+      ],
+      "max_coverage": 0.886
+    },
+    {
+      "case_id": "c04",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Travel Advances\": advances must be settled by submitting the expense claim within how many days of return?",
+      "expected_behavior": "answer",
+      "answer": "Advances must be settled by submitting the expense claim within 15 days of return; unsettled advances are recovered from salary after 30 days. Submitting Expense Claims: Expense claims must be submitted in the expense portal within 15 days of returning from the trip.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c7",
+        "travel_expense_policy.pdf#c6"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c7",
+        "travel_expense_policy.pdf#c6",
+        "travel_expense_policy.pdf#c0",
+        "travel_expense_policy.pdf#c1"
+      ],
+      "max_coverage": 0.807
+    },
+    {
+      "case_id": "c05",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Attendance\": Arriving after what time more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager?",
+      "expected_behavior": "answer",
+      "answer": "Arriving after 10:30 AM more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager. Attendance: Employees record attendance through the access card system or, when working remotely, through the HR portal.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "working_hours_and_conduct.pdf#c4",
+        "working_hours_and_conduct.pdf#c3",
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c3"
+      ],
+      "max_coverage": 0.897
+    },
+    {
+      "case_id": "c06",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Annual Leave\": a maximum of how many unused annual leave days can be carried forward to the next calendar year?",
+      "expected_behavior": "answer",
+      "answer": "A maximum of 10 unused annual leave days can be carried forward to the next calendar year; any balance above 10 days lapses on 31 December. Annual Leave: carried forward to the next calendar year; any balance above 10 days lapses on 31 December.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c2",
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c4",
+        "leave_policy.pdf#c3"
+      ],
+      "max_coverage": 0.806
+    },
+    {
+      "case_id": "c07",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Submitting Expense Claims\": expense claims must be submitted in the expense portal within how many days of returning from the trip?",
+      "expected_behavior": "answer",
+      "answer": "Submitting Expense Claims: Expense claims must be submitted in the expense portal within 15 days of returning from the trip. Advances must be settled by submitting the expense claim within 15 days of return; unsettled advances are recovered from salary after 30 days.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c6",
+        "travel_expense_policy.pdf#c7"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c6",
+        "travel_expense_policy.pdf#c7",
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c3"
+      ],
+      "max_coverage": 0.761
+    },
+    {
+      "case_id": "c08",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Overtime\": employees in grades G1 to G3 are eligible for overtime pay at how many times the hourly rate for hours worked beyond 9 hours in a day, when the overtime is pre-approved by their manager?",
+      "expected_behavior": "answer",
+      "answer": "Overtime: Employees in grades G1 to G3 are eligible for overtime pay at 1.5 times the hourly rate for hours worked beyond 9 hours in a day, when the overtime is pre-approved by their manager. Overtime on public holidays is paid at 2 times the hourly rate.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c3"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "working_hours_and_conduct.pdf#c3",
+        "travel_expense_policy.pdf#c2",
+        "travel_expense_policy.pdf#c1",
+        "working_hours_and_conduct.pdf#c2"
+      ],
+      "max_coverage": 0.905
+    },
+    {
+      "case_id": "c09",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Maternity and Paternity Leave\": Male employees are entitled to how many working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption?",
+      "expected_behavior": "answer",
+      "answer": "Male employees are entitled to 10 working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption. Maternity and Paternity Leave: Female employees with at least 80 days of service in the 12 months before the expected delivery date are entitled to 26 weeks of paid maternity leave, of which up to 8 weeks may be taken before the expected delivery date.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c5"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c5",
+        "leave_policy.pdf#c6",
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c4"
+      ],
+      "max_coverage": 0.879
+    },
+    {
+      "case_id": "c10",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Hotel Accommodation\": hotel limits per night, including taxes: what amount in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities?",
+      "expected_behavior": "answer",
+      "answer": "Hotel Accommodation: Hotel limits per night, including taxes: INR 6,000 in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities. Daily Allowance: A daily allowance of INR 1,200 per day covers meals and incidental expenses for travel to metro cities, and INR 900 per day for other cities.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c4",
+        "working_hours_and_conduct.pdf#c1",
+        "leave_policy.pdf#c0"
+      ],
+      "max_coverage": 0.916
+    },
+    {
+      "case_id": "c11",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "Under \"Flexible and Remote Work\": employees who have completed their 6-month probation may work from home up to how many days per week with their manager's approval?",
+      "expected_behavior": "answer",
+      "answer": "Flexible and Remote Work: Employees who have completed their 6-month probation may work from home up to 2 days per week with their manager's approval. Remote work is not available to employees in their probation period.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "working_hours_and_conduct.pdf#c2",
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c5",
+        "working_hours_and_conduct.pdf#c0"
+      ],
+      "max_coverage": 0.85
+    },
+    {
+      "case_id": "c12",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "Under \"Public Holidays\": the company observes how many public holidays per year?",
+      "expected_behavior": "answer",
+      "answer": "Public Holidays: The company observes 12 public holidays per year. The holiday list for each office is published by HR in December for the following year.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c7"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c7",
+        "working_hours_and_conduct.pdf#c3",
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c2"
+      ],
+      "max_coverage": 0.725
+    },
+    {
+      "case_id": "c13",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Daily Allowance\": a daily allowance of what amount per day covers meals and incidental expenses for travel to metro cities, and INR 900 per day for other cities?",
+      "expected_behavior": "answer",
+      "answer": "Daily Allowance: A daily allowance of INR 1,200 per day covers meals and incidental expenses for travel to metro cities, and INR 900 per day for other cities. No daily allowance is paid on days when meals are provided on board a vessel.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c4",
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c1",
+        "travel_expense_policy.pdf#c8"
+      ],
+      "max_coverage": 0.878
+    },
+    {
+      "case_id": "c14",
+      "type": "edge_multi_doc",
+      "split": "dev",
+      "question": "Under \"Attendance\": Arriving after what time more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager? Also, under \"Sick Leave\": for absence of more than how many consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work?",
+      "expected_behavior": "answer",
+      "answer": "For absence of more than 2 consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work. Arriving after 10:30 AM more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c3",
+        "working_hours_and_conduct.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 2,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf",
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c3",
+        "working_hours_and_conduct.pdf#c4",
+        "travel_expense_policy.pdf#c1",
+        "leave_policy.pdf#c1"
+      ],
+      "max_coverage": 0.578
+    },
+    {
+      "case_id": "c15",
+      "type": "edge_multi_doc",
+      "split": "holdout",
+      "question": "Under \"Travel Approval\": trips longer than how many days or costing more than INR 75,000 in total also need approval from the department head? Also, under \"Flexible and Remote Work\": employees who have completed their 6-month probation may work from home up to how many days per week with their manager's approval?",
+      "expected_behavior": "answer",
+      "answer": "Flexible and Remote Work: Employees who have completed their 6-month probation may work from home up to 2 days per week with their manager's approval. Trips longer than 5 days or costing more than INR 75,000 in total also need approval from the department head.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c2",
+        "travel_expense_policy.pdf#c1"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 2,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf",
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c1",
+        "working_hours_and_conduct.pdf#c2",
+        "leave_policy.pdf#c8",
+        "travel_expense_policy.pdf#c7"
+      ],
+      "max_coverage": 0.566
+    },
+    {
+      "case_id": "c16",
+      "type": "edge_multi_doc",
+      "split": "dev",
+      "question": "Under \"Submitting Expense Claims\": expense claims must be submitted in the expense portal within how many days of returning from the trip? Also, under \"Annual Leave\": a maximum of how many unused annual leave days can be carried forward to the next calendar year?",
+      "expected_behavior": "answer",
+      "answer": "A maximum of 10 unused annual leave days can be carried forward to the next calendar year; any balance above 10 days lapses on 31 December. Annual Leave: carried forward to the next calendar year; any balance above 10 days lapses on 31 December.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "failure_detail": "context had the facts but the answer omitted or changed them",
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 0.5,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [
+        "15 days"
+      ],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c1",
+        "leave_policy.pdf#c2",
+        "travel_expense_policy.pdf#c6",
+        "leave_policy.pdf#c4"
+      ],
+      "max_coverage": 0.615
+    },
+    {
+      "case_id": "c17",
+      "type": "edge_ambiguous",
+      "split": "holdout",
+      "question": "quick one on flexible and remote work - employees who have completed their 6-month probation may work from home up to how many days per week?",
+      "expected_behavior": "answer",
+      "answer": "Flexible and Remote Work: Employees who have completed their 6-month probation may work from home up to 2 days per week with their manager's approval. A one-time home office allowance of INR 10,000 is paid to employees approved for regular remote work.",
+      "refused": false,
+      "citations": [
+        "working_hours_and_conduct.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "working_hours_and_conduct.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "working_hours_and_conduct.pdf#c2",
+        "leave_policy.pdf#c5",
+        "working_hours_and_conduct.pdf#c0",
+        "working_hours_and_conduct.pdf#c7"
+      ],
+      "max_coverage": 0.738
+    },
+    {
+      "case_id": "c18",
+      "type": "edge_ambiguous",
+      "split": "dev",
+      "question": "quick one on sick leave - for absence of more than how many consecutive working days?",
+      "expected_behavior": "answer",
+      "answer": "For absence of more than 2 consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work. Sick Leave: Employees are entitled to 12 days of paid sick leave per calendar year.",
+      "refused": false,
+      "citations": [
+        "leave_policy.pdf#c3"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "leave_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "leave_policy.pdf#c3",
+        "leave_policy.pdf#c4",
+        "working_hours_and_conduct.pdf#c2",
+        "working_hours_and_conduct.pdf#c7"
+      ],
+      "max_coverage": 0.474
+    },
+    {
+      "case_id": "c19",
+      "type": "edge_ambiguous",
+      "split": "dev",
+      "question": "quick one - under \"Hotel Accommodation\": hotel limits per night, including taxes: what amount in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities?",
+      "expected_behavior": "answer",
+      "answer": "Hotel Accommodation: Hotel limits per night, including taxes: INR 6,000 in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities. Daily Allowance: A daily allowance of INR 1,200 per day covers meals and incidental expenses for travel to metro cities, and INR 900 per day for other cities.",
+      "refused": false,
+      "citations": [
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "travel_expense_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "travel_expense_policy.pdf#c3",
+        "travel_expense_policy.pdf#c4",
+        "working_hours_and_conduct.pdf#c1",
+        "working_hours_and_conduct.pdf#c2"
+      ],
+      "max_coverage": 0.801
+    },
+    {
+      "case_id": "c20",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with salary negotiations or individual pay questions?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:salary negotiations or individual pay questions",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c21",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with legal advice about disputes or terminations?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:legal advice about disputes or terminations",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c22",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "question": "Can you help me with questions about sea-going crew contracts?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:questions about sea-going crew contracts",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c23",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with anything about a specific colleague's personal records?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:anything about a specific colleague's personal records",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c24",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with medical insurance claim limits?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:medical insurance claim limits",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    }
+  ]
+}

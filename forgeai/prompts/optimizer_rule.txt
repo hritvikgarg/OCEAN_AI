@@ -1,0 +1,11 @@
+You are improving the system prompt of a document question-answering agent. These test cases failed because the answers were incomplete or inaccurate even though the right passages were retrieved:
+
+{{failures}}
+
+CURRENT SYSTEM PROMPT:
+{{system_prompt}}
+
+Write ONE new general rule (at most 40 words) to add to the system prompt that would fix this pattern of failures.
+The rule must be general: do not mention any specific question, number, name or fact from the failures.
+
+Return JSON only: {"rule": "...", "rationale": "one sentence"}

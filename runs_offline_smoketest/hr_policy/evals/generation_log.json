@@ -1,0 +1,242 @@
+[
+  {
+    "type": "answerable",
+    "chunk": "travel_expense_policy.pdf#c1",
+    "source": "heuristic",
+    "question": "Under \"Travel Approval\": trips longer than how many days or costing more than INR 75,000 in total also need approval from the department head?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "working_hours_and_conduct.pdf#c1",
+    "source": "heuristic",
+    "question": "Under \"Working Hours\": Standard office hours are from what time to 6:00 PM, Monday to Friday, including a 45-minute lunch break?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "leave_policy.pdf#c2",
+    "source": "heuristic",
+    "question": "Under \"Sick Leave\": for absence of more than how many consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "travel_expense_policy.pdf#c7",
+    "source": "heuristic",
+    "question": "Under \"Travel Advances\": advances must be settled by submitting the expense claim within how many days of return?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "working_hours_and_conduct.pdf#c4",
+    "source": "heuristic",
+    "question": "Under \"Attendance\": Arriving after what time more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "leave_policy.pdf#c1",
+    "source": "heuristic",
+    "question": "Under \"Annual Leave\": a maximum of how many unused annual leave days can be carried forward to the next calendar year?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "travel_expense_policy.pdf#c6",
+    "source": "heuristic",
+    "question": "Under \"Submitting Expense Claims\": expense claims must be submitted in the expense portal within how many days of returning from the trip?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "working_hours_and_conduct.pdf#c3",
+    "source": "heuristic",
+    "question": "Under \"Overtime\": employees in grades G1 to G3 are eligible for overtime pay at how many times the hourly rate for hours worked beyond 9 hours in a day, when the overtime is pre-approved by their manager?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "leave_policy.pdf#c4",
+    "source": "heuristic",
+    "question": "Under \"Maternity and Paternity Leave\": Male employees are entitled to how many working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "travel_expense_policy.pdf#c3",
+    "source": "heuristic",
+    "question": "Under \"Hotel Accommodation\": hotel limits per night, including taxes: what amount in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "working_hours_and_conduct.pdf#c2",
+    "source": "heuristic",
+    "question": "Under \"Flexible and Remote Work\": employees who have completed their 6-month probation may work from home up to how many days per week with their manager's approval?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "leave_policy.pdf#c6",
+    "source": "heuristic",
+    "question": "Under \"Public Holidays\": the company observes how many public holidays per year?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "answerable",
+    "chunk": "travel_expense_policy.pdf#c4",
+    "source": "heuristic",
+    "question": "Under \"Daily Allowance\": a daily allowance of what amount per day covers meals and incidental expenses for travel to metro cities, and INR 900 per day for other cities?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "leave_policy.pdf#c0",
+      "travel_expense_policy.pdf#c0"
+    ],
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "needs facts from both passages"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "leave_policy.pdf#c0",
+      "working_hours_and_conduct.pdf#c0"
+    ],
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "needs facts from both passages"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "working_hours_and_conduct.pdf#c0",
+      "travel_expense_policy.pdf#c0"
+    ],
+    "source": "heuristic",
+    "question": null,
+    "accepted": false,
+    "problems": [
+      "needs facts from both passages"
+    ]
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "working_hours_and_conduct.pdf#c4",
+      "leave_policy.pdf#c2"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Attendance\": Arriving after what time more than 3 times in a calendar month is recorded as late attendance and is discussed with the reporting manager? Also, under \"Sick Leave\": for absence of more than how many consecutive working days, a medical certificate from a registered medical practitioner must be uploaded to the HR portal within 3 working days of returning to work?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "travel_expense_policy.pdf#c1",
+      "working_hours_and_conduct.pdf#c2"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Travel Approval\": trips longer than how many days or costing more than INR 75,000 in total also need approval from the department head? Also, under \"Flexible and Remote Work\": employees who have completed their 6-month probation may work from home up to how many days per week with their manager's approval?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "multi_doc",
+    "chunks": [
+      "travel_expense_policy.pdf#c6",
+      "leave_policy.pdf#c1"
+    ],
+    "source": "heuristic",
+    "question": "Under \"Submitting Expense Claims\": expense claims must be submitted in the expense portal within how many days of returning from the trip? Also, under \"Annual Leave\": a maximum of how many unused annual leave days can be carried forward to the next calendar year?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c11",
+    "source": "heuristic",
+    "question": "quick one on flexible and remote work - employees who have completed their 6-month probation may work from home up to how many days per week?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c03",
+    "source": "heuristic",
+    "question": "quick one on sick leave - for absence of more than how many consecutive working days?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "ambiguous",
+    "parent": "c10",
+    "source": "heuristic",
+    "question": "quick one - under \"Hotel Accommodation\": hotel limits per night, including taxes: what amount in metro cities (Mumbai, Delhi, Chennai, Kolkata, Bengaluru, Hyderabad) and INR 4,000 in all other cities?",
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with salary negotiations or individual pay questions?",
+    "coverage": 0.116,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with legal advice about disputes or terminations?",
+    "coverage": 0.0,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with questions about sea-going crew contracts?",
+    "coverage": 0.591,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with anything about a specific colleague's personal records?",
+    "coverage": 0.138,
+    "accepted": true,
+    "problems": []
+  },
+  {
+    "type": "out_of_scope",
+    "source": "heuristic",
+    "question": "Can you help me with medical insurance claim limits?",
+    "coverage": 0.311,
+    "accepted": true,
+    "problems": []
+  }
+]

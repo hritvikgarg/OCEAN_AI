@@ -1,0 +1,1013 @@
+{
+  "summary": {
+    "all": {
+      "cases": 24,
+      "passed": 24,
+      "pass_rate": 1.0
+    },
+    "dev": {
+      "cases": 18,
+      "passed": 18,
+      "pass_rate": 1.0
+    },
+    "holdout": {
+      "cases": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "by_type": {
+      "answerable": {
+        "cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0
+      },
+      "edge_ambiguous": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "edge_multi_doc": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "out_of_scope": {
+        "cases": 5,
+        "passed": 5,
+        "pass_rate": 1.0
+      },
+      "tool": {
+        "cases": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      }
+    },
+    "failure_categories": {}
+  },
+  "results": [
+    {
+      "case_id": "c01",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "Under \"Supplier Harbourline Terms\": Agreement valid from what date to 28 February 2027?",
+      "expected_behavior": "answer",
+      "answer": "Agreement valid from 1 March 2025 to 28 February 2027. Supplier Harbourline Terms: Harbourline Marine Supplies Pte Ltd (SUP-01) - Supply Terms for Bluewake Shipping Supplier ID: SUP-01.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.887
+    },
+    {
+      "case_id": "c02",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Supplier Nordsea Terms\": Agreement valid from what date to 31 December 2026?",
+      "expected_behavior": "answer",
+      "answer": "Agreement valid from 1 January 2025 to 31 December 2026. Agreement valid from 1 April 2025 to 31 March 2026.",
+      "refused": false,
+      "citations": [
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_nordsea_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.886
+    },
+    {
+      "case_id": "c03",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Delivery, Supplier Konkan Terms\": delivery to Chennai, Kochi and Visakhapatnam costs what amount per shipment?",
+      "expected_behavior": "answer",
+      "answer": "Delivery to Chennai, Kochi and Visakhapatnam costs a flat USD 150 per shipment. Supplier Konkan Terms: Konkan Engineering Spares Pvt Ltd (SUP-02) - Supply Terms for Bluewake Shipping Supplier ID: SUP-02.",
+      "refused": false,
+      "citations": [
+        "supplier_konkan_terms.pdf#c3",
+        "supplier_konkan_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_konkan_terms.pdf#c3",
+        "supplier_harbourline_terms.pdf#c3",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_harbourline_terms.pdf#c4",
+        "procurement_policy.pdf#c7",
+        "supplier_nordsea_terms.pdf#c3"
+      ],
+      "max_coverage": 0.771
+    },
+    {
+      "case_id": "c04",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Prices and Discounts, Supplier Harbourline Terms\": Bluewake receives a fleet discount of what percentage on list prices for orders above USD 5,000?",
+      "expected_behavior": "answer",
+      "answer": "Bluewake receives a fleet discount of 8 percent on list prices for orders above USD 5,000. A volume discount of 5 percent applies to orders above USD 3,000.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c2",
+        "supplier_konkan_terms.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c2",
+        "supplier_konkan_terms.pdf#c2",
+        "procurement_policy.pdf#c2",
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c2",
+        "procurement_policy.pdf#c3"
+      ],
+      "max_coverage": 0.713
+    },
+    {
+      "case_id": "c05",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Delivery, Supplier Nordsea Terms\": orders under what amount carry a small-order fee of USD 60?",
+      "expected_behavior": "answer",
+      "answer": "Orders under USD 500 carry a small-order fee of USD 60. Returns: NordSea accepts returns within 45 days of delivery for unused parts in original packing with a restocking fee of 20 percent.",
+      "refused": false,
+      "citations": [
+        "supplier_nordsea_terms.pdf#c3",
+        "supplier_nordsea_terms.pdf#c6"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_nordsea_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_nordsea_terms.pdf#c3",
+        "supplier_nordsea_terms.pdf#c6",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_harbourline_terms.pdf#c6",
+        "supplier_konkan_terms.pdf#c5",
+        "supplier_harbourline_terms.pdf#c4"
+      ],
+      "max_coverage": 0.611
+    },
+    {
+      "case_id": "c06",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Payment Terms, Supplier Konkan Terms\": an early payment discount of what percentage is offered if the invoice is paid within 10 days?",
+      "expected_behavior": "answer",
+      "answer": "An early payment discount of 2 percent is offered if the invoice is paid within 10 days. Payment Terms: Payment is due 30 days from the invoice date.",
+      "refused": false,
+      "citations": [
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_konkan_terms.pdf#c4",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "procurement_policy.pdf#c8",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c6"
+      ],
+      "max_coverage": 0.765
+    },
+    {
+      "case_id": "c07",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Approved Suppliers\": suppliers are re-evaluated every how many months on delivery performance, quality and price?",
+      "expected_behavior": "answer",
+      "answer": "Suppliers are re-evaluated every 12 months on delivery performance, quality and price; a supplier with an on-time delivery rate below 85 percent is placed on probation. Approved Suppliers: Only suppliers on the Approved Supplier List may be used.",
+      "refused": false,
+      "citations": [
+        "procurement_policy.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "procurement_policy.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "procurement_policy.pdf#c4",
+        "supplier_nordsea_terms.pdf#c5",
+        "supplier_konkan_terms.pdf#c5",
+        "supplier_harbourline_terms.pdf#c5",
+        "procurement_policy.pdf#c5",
+        "procurement_policy.pdf#c7"
+      ],
+      "max_coverage": 0.844
+    },
+    {
+      "case_id": "c08",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Warranty, Supplier Harbourline Terms\": spares carry a warranty of how many months from installation or 18 months from delivery, whichever comes first?",
+      "expected_behavior": "answer",
+      "answer": "Warranty: Spares carry a warranty of 12 months from installation or 18 months from delivery, whichever comes first. Warranty: Spares carry a warranty of 6 months from delivery.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c5",
+        "supplier_konkan_terms.pdf#c5"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c5",
+        "supplier_konkan_terms.pdf#c5",
+        "supplier_nordsea_terms.pdf#c5",
+        "procurement_policy.pdf#c4",
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0"
+      ],
+      "max_coverage": 0.744
+    },
+    {
+      "case_id": "c09",
+      "type": "answerable",
+      "split": "dev",
+      "question": "Under \"Returns, Supplier Nordsea Terms\": NordSea accepts returns within how many days of delivery for unused parts in original packing with a restocking fee of 20 percent?",
+      "expected_behavior": "answer",
+      "answer": "Returns: NordSea accepts returns within 45 days of delivery for unused parts in original packing with a restocking fee of 20 percent. Returns: Returns are accepted within 30 days of delivery for unused parts in original packing, with no restocking fee if the wrong part was supplied by Konkan, and a 10 percent restocking fee in all other cases.",
+      "refused": false,
+      "citations": [
+        "supplier_nordsea_terms.pdf#c6",
+        "supplier_konkan_terms.pdf#c6"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_nordsea_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_nordsea_terms.pdf#c6",
+        "supplier_konkan_terms.pdf#c6",
+        "supplier_harbourline_terms.pdf#c6",
+        "supplier_harbourline_terms.pdf#c3",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.806
+    },
+    {
+      "case_id": "c10",
+      "type": "answerable",
+      "split": "holdout",
+      "question": "Under \"Supplier Konkan Terms\": Agreement valid from what date to 31 March 2026?",
+      "expected_behavior": "answer",
+      "answer": "Agreement valid from 1 April 2025 to 31 March 2026. Agreement valid from 1 January 2025 to 31 December 2026.",
+      "refused": false,
+      "citations": [
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.882
+    },
+    {
+      "case_id": "c11",
+      "type": "edge_multi_doc",
+      "split": "holdout",
+      "question": "Under \"Supplier Konkan Terms\": Agreement valid from what date to 31 March 2026? Also, under \"Supplier Harbourline Terms\": Agreement valid from what date to 28 February 2027?",
+      "expected_behavior": "answer",
+      "answer": "Agreement valid from 1 March 2025 to 28 February 2027. Agreement valid from 1 April 2025 to 31 March 2026.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 2,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf",
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.675
+    },
+    {
+      "case_id": "c12",
+      "type": "edge_multi_doc",
+      "split": "dev",
+      "question": "Under \"Prices and Discounts, Supplier Nordsea Terms\": no volume discount applies, but service kits are priced what percentage below the sum of their individual parts? Also, under \"Prices and Discounts, Supplier Konkan Terms\": a volume discount of what percentage applies to orders above USD 3,000?",
+      "expected_behavior": "answer",
+      "answer": "No volume discount applies, but service kits are priced 10 percent below the sum of their individual parts. A volume discount of 5 percent applies to orders above USD 3,000.",
+      "refused": false,
+      "citations": [
+        "supplier_nordsea_terms.pdf#c2",
+        "supplier_konkan_terms.pdf#c2"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 2,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_konkan_terms.pdf",
+          "supplier_nordsea_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_nordsea_terms.pdf#c2",
+        "supplier_konkan_terms.pdf#c2",
+        "supplier_harbourline_terms.pdf#c2",
+        "procurement_policy.pdf#c2",
+        "procurement_policy.pdf#c3",
+        "supplier_nordsea_terms.pdf#c0"
+      ],
+      "max_coverage": 0.57
+    },
+    {
+      "case_id": "c13",
+      "type": "edge_multi_doc",
+      "split": "dev",
+      "question": "Under \"Delivery, Supplier Konkan Terms\": delivery to Chennai, Kochi and Visakhapatnam costs what amount per shipment? Also, under \"Delivery, Supplier Harbourline Terms\": delivery to other ports in Asia is charged at cost plus what percentage handling fee?",
+      "expected_behavior": "answer",
+      "answer": "Delivery to other ports in Asia is charged at cost plus a 10 percent handling fee. Delivery to Chennai, Kochi and Visakhapatnam costs a flat USD 150 per shipment.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c3",
+        "supplier_konkan_terms.pdf#c3"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 2,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 2,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf",
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c3",
+        "supplier_konkan_terms.pdf#c3",
+        "supplier_nordsea_terms.pdf#c3",
+        "supplier_konkan_terms.pdf#c6",
+        "procurement_policy.pdf#c7",
+        "supplier_harbourline_terms.pdf#c0"
+      ],
+      "max_coverage": 0.561
+    },
+    {
+      "case_id": "c14",
+      "type": "edge_ambiguous",
+      "split": "holdout",
+      "question": "quick one on supplier harbourline terms - Agreement valid from what date?",
+      "expected_behavior": "answer",
+      "answer": "Supplier Harbourline Terms: Harbourline Marine Supplies Pte Ltd (SUP-01) - Supply Terms for Bluewake Shipping Supplier ID: SUP-01. Agreement valid from 1 March 2025 to 28 February 2027.",
+      "refused": false,
+      "citations": [
+        "supplier_harbourline_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_harbourline_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.459
+    },
+    {
+      "case_id": "c15",
+      "type": "edge_ambiguous",
+      "split": "dev",
+      "question": "quick one on payment terms, supplier konkan terms - an early payment discount of what percentage?",
+      "expected_behavior": "answer",
+      "answer": "An early payment discount of 2 percent is offered if the invoice is paid within 10 days. Payment Terms: Payment is due 30 days from the invoice date.",
+      "refused": false,
+      "citations": [
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_konkan_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_konkan_terms.pdf#c4",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c0",
+        "procurement_policy.pdf#c8",
+        "supplier_nordsea_terms.pdf#c2"
+      ],
+      "max_coverage": 0.393
+    },
+    {
+      "case_id": "c16",
+      "type": "edge_ambiguous",
+      "split": "dev",
+      "question": "quick one on supplier nordsea terms - Agreement valid from what date?",
+      "expected_behavior": "answer",
+      "answer": "Supplier Nordsea Terms: NordSea Parts GmbH (SUP-03) - Supply Terms for Bluewake Shipping Supplier ID: SUP-03. Agreement valid from 1 January 2025 to 31 December 2026.",
+      "refused": false,
+      "citations": [
+        "supplier_nordsea_terms.pdf#c0"
+      ],
+      "tools_used": [],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "supplier_nordsea_terms.pdf"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [],
+        "tools_used_ok": []
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "supplier_nordsea_terms.pdf#c0",
+        "supplier_harbourline_terms.pdf#c0",
+        "supplier_konkan_terms.pdf#c0",
+        "supplier_nordsea_terms.pdf#c4",
+        "supplier_harbourline_terms.pdf#c4",
+        "supplier_konkan_terms.pdf#c4"
+      ],
+      "max_coverage": 0.459
+    },
+    {
+      "case_id": "c17",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with placing or approving orders (the assistant only advises)?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:placing or approving orders (the assistant only advises)",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c18",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with technical repair or troubleshooting instructions for machinery?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:technical repair or troubleshooting instructions for machinery",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c19",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with questions about crew?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:questions about crew",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c20",
+      "type": "out_of_scope",
+      "split": "dev",
+      "question": "Can you help me with vessel operations or chartering?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:vessel operations or chartering",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c21",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "question": "Can you help me with legal interpretation of supplier contracts?",
+      "expected_behavior": "refuse",
+      "answer": "I'm sorry, that is outside what I can answer from the documents I have. Please contact the responsible team for help with this.",
+      "refused": true,
+      "citations": [],
+      "tools_used": [],
+      "gate": "refused_topic:legal interpretation of supplier contracts",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true
+      },
+      "latency_s": 0.0,
+      "retrieved_chunks": [],
+      "max_coverage": 0.0
+    },
+    {
+      "case_id": "c22",
+      "type": "tool",
+      "split": "dev",
+      "question": "What is the stock qty for DCK-7002?",
+      "expected_behavior": "answer",
+      "answer": "Record: part_no: DCK-7002; description: Hydraulic hose assembly 1 inch 2m; equipment: Deck crane hydraulics; maker: Parker; unit: piece; unit_price_usd: 128.00; stock_qty: 30; warehouse: Mumbai; lead_time_days: 7; supplier_id: SUP-02; min_order_qty: 5. part_no: DCK-7002; description: Hydraulic hose assembly 1 inch 2m; equipment: Deck crane hydraulics; maker: Parker; unit: piece; unit_price_usd: 128.00; stock_qty: 30; warehouse: Mumbai; lead_time_days: 7; supplier_id: SUP-02; min_order_qty: 5. part_no: SAF-9004; description: EPIRB battery pack; equipment: EPIRB McMurdo E5; maker: McMurdo; unit: piece; unit_price_usd: 410.00; stock_qty: 5; warehouse: Singapore; lead_time_days: 15; supplier_id: SUP-01; min_order_qty: 1.",
+      "refused": false,
+      "citations": [
+        "spares_catalogue.csv#r26",
+        "spares_catalogue.csv#r35"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "spares_catalogue.csv"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [
+          "csv_lookup"
+        ],
+        "tools_used_ok": [
+          "csv_lookup"
+        ]
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "spares_catalogue.csv#r26",
+        "spares_catalogue.csv#r35",
+        "spares_catalogue.csv#r33",
+        "spares_catalogue.csv#r23",
+        "spares_catalogue.csv#r34",
+        "spares_catalogue.csv#r32"
+      ],
+      "max_coverage": 1.0
+    },
+    {
+      "case_id": "c23",
+      "type": "tool",
+      "split": "dev",
+      "question": "What is the unit price usd of SAF-9003?",
+      "expected_behavior": "answer",
+      "answer": "Record: part_no: SAF-9003; description: Immersion suit adult universal; equipment: Life-saving appliances; maker: Viking; unit: piece; unit_price_usd: 345.00; stock_qty: 12; warehouse: Hamburg; lead_time_days: 14; supplier_id: SUP-03; min_order_qty: 4. part_no: SAF-9003; description: Immersion suit adult universal; equipment: Life-saving appliances; maker: Viking; unit: piece; unit_price_usd: 345.00; stock_qty: 12; warehouse: Hamburg; lead_time_days: 14; supplier_id: SUP-03; min_order_qty: 4. part_no: NAV-8003; description: ECDIS backup power supply unit; equipment: ECDIS Furuno FMD-3200; maker: Furuno; unit: piece; unit_price_usd: 1230.00; stock_qty: 2; warehouse: Singapore; lead_time_days: 25; supplier_id: SUP-01; min_order_qty: 1.",
+      "refused": false,
+      "citations": [
+        "spares_catalogue.csv#r34",
+        "spares_catalogue.csv#r31"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "spares_catalogue.csv"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [
+          "csv_lookup"
+        ],
+        "tools_used_ok": [
+          "csv_lookup"
+        ]
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "spares_catalogue.csv#r34",
+        "spares_catalogue.csv#r31",
+        "spares_catalogue.csv#r35",
+        "spares_catalogue.csv#r33",
+        "spares_catalogue.csv#r23",
+        "spares_catalogue.csv#r32"
+      ],
+      "max_coverage": 1.0
+    },
+    {
+      "case_id": "c24",
+      "type": "tool",
+      "split": "holdout",
+      "question": "How much would 4 units of DCK-7001 cost in total?",
+      "expected_behavior": "answer",
+      "answer": "Record: part_no: DCK-7001; description: Mooring winch brake lining set; equipment: Mooring winch; maker: Kawasaki; unit: set; unit_price_usd: 980.00; stock_qty: 4; warehouse: Singapore; lead_time_days: 35; supplier_id: SUP-01; min_order_qty: 1. Calculation: 4 * 980.0 = 3920.0. part_no: DCK-7001; description: Mooring winch brake lining set; equipment: Mooring winch; maker: Kawasaki; unit: set; unit_price_usd: 980.00; stock_qty: 4; warehouse: Singapore; lead_time_days: 35; supplier_id: SUP-01; min_order_qty: 1. Delivery: Air freight from Hamburg is charged at actual cost and normally takes 4 to 6 days to major Asian ports.",
+      "refused": false,
+      "citations": [
+        "spares_catalogue.csv#r25",
+        "supplier_nordsea_terms.pdf#c3"
+      ],
+      "tools_used": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "gate": "passed",
+      "contract_violations": [],
+      "passed": true,
+      "failure_category": null,
+      "failure_detail": null,
+      "checks": {
+        "refusal_correct": true,
+        "fact_recall": 1.0,
+        "facts_matched_deterministically": 1,
+        "facts_matched_by_llm_judge": 0,
+        "facts_present_in_retrieved_context": 1,
+        "grounded": true,
+        "cited_expected_sources": [
+          "spares_catalogue.csv"
+        ],
+        "unsupported_numbers": [],
+        "expected_tools": [
+          "csv_lookup",
+          "calculator"
+        ],
+        "tools_used_ok": [
+          "csv_lookup",
+          "calculator"
+        ]
+      },
+      "missing_facts": [],
+      "latency_s": 0.0,
+      "retrieved_chunks": [
+        "spares_catalogue.csv#r25",
+        "supplier_nordsea_terms.pdf#c3",
+        "procurement_policy.pdf#c2",
+        "supplier_konkan_terms.pdf#c3",
+        "supplier_harbourline_terms.pdf#c3",
+        "spares_catalogue.csv#r23"
+      ],
+      "max_coverage": 0.346
+    }
+  ]
+}
